@@ -1,0 +1,32 @@
+{
+  "arduino_cli": "1.6.0",
+  "core": {
+    "package": "esp32:esp32",
+    "version": "3.3.11",
+    "url": "https://github.com/espressif/arduino-esp32/releases/download/3.3.11/esp32-core-3.3.11.zip",
+    "zip_sha256": "a18203f2429f5551ec929b80e8129e439df7a3a009b536b305f00b4a1f1bbb62",
+    "idf": "5.5.5",
+    "target_tools": {"esp-x32": "2601", "esptool_py": "5.3.1", "esp32s3-libs": "3.3.11"}
+  },
+  "fqbn": "esp32:esp32:m5stack_cores3:PSRAM=enabled,USBMode=hwcdc,CDCOnBoot=cdc",
+  "libraries": {
+    "M5StackChan": {
+      "version": "1.1.1",
+      "url": "https://downloads.arduino.cc/libraries/github.com/m5stack/M5StackChan-1.1.1.zip",
+      "zip_sha256": "bed87c78b9130989c28399caf9138c1be08dd60898a7139d8e828824356cc2ee",
+      "tree_sha256": "09382b10542f5b17d1b05b7b5fb6ad902825ff6a0ab279e81c764870db0ce1fd"
+    },
+    "M5Unified": {
+      "version": "0.3.1",
+      "url": "https://downloads.arduino.cc/libraries/github.com/m5stack/M5Unified-0.3.1.zip",
+      "zip_sha256": "aecc522590afa8527b328f9a78cbba741140b411c413c8f419d0153b30f736f3",
+      "tree_sha256": "5770f339570c1f62882221200d71f58fef6afb93c917ab244d0473cc7de50a44"
+    },
+    "M5GFX": {
+      "version": "0.3.1",
+      "url": "https://downloads.arduino.cc/libraries/github.com/m5stack/M5GFX-0.3.1.zip",
+      "zip_sha256": "4229cf5e63a56d0f52ea0eadd5010eb846d0b4a40100f35e85312778b757a368",
+      "tree_sha256": "80533ee7a2d6b551212ce33f39ed755d3aaa90d6529f8e523f89d08bac061105"
+    }
+  }
+}

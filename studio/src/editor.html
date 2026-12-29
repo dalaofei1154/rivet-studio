@@ -1,0 +1,130 @@
+<header>
+ <div class="brand"><svg viewBox="0 0 44 44" width="39" height="39" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#194f44"/><path d="M9 15h26m-14 0L33 9M11 16v14a4 4 0 0 0 4 4h14a4 4 0 0 0 4-4V16" stroke="#ffda83" fill="none" stroke-linecap="round" stroke-width="3"/><path d="M17 23v3m10-3v3" stroke="#fff" stroke-linecap="round" stroke-width="4"/></svg>Rivet Studio</div>
+ <button id="homeButton" data-i="film">首页</button>
+ <button id="gallery" data-i="grid">新建作品</button>
+ <input id="title" aria-label="作品名" maxlength="54"><small id="saveState">本地试演</small>
+ <div class="gap"></div>
+ <button id="undo" title="撤销 ⌘Z" data-i="undo"></button><button id="redo" title="重做 ⇧⌘Z" data-i="redo"></button>
+ <button id="device" data-i="usb" class="lite">连接机身</button><button id="open" data-i="folder">打开</button><button id="save" data-i="save" class="dark">保存作品</button>
+ <button id="more" title="导出与帮助" data-i="more"></button>
+</header>
+<section id="daily" aria-label="三语小剧场" inert>
+ <div class="pickers">
+  <label>场景<select id="scene" aria-label="预制场景"><option value="" hidden>其他剧本</option></select></label>
+  <label>语言<select id="lang" aria-label="预制语言"><option value="zh">中文</option><option value="en">English</option><option value="ja">日本語</option></select></label>
+  <label>声线<select id="voice" aria-label="预制声线"></select></label>
+  <button id="recommend" class="lite"></button>
+  <small id="edition"></small>
+ </div>
+ <div class="take">
+  <label><input type="checkbox" id="cueOn">全屏提示</label>
+  <button id="film" title="点画面或按空格重拍，Esc 退出">全屏拍摄</button>
+  <button id="retake" title="从头重演，不会开启摄像头">重拍</button>
+ </div>
+ <div id="direction"><strong id="turn"></strong><span id="tip"></span><small id="howTo">全屏后点画面开演或重拍，Esc 退出</small></div>
+</section>
+
+<main>
+ <aside class="panel left">
+  <div class="section row"><h2>我的角色</h2><button id="newFace" data-i="plus" class="dark">导入图片</button></div>
+  <div id="actors"></div><button id="browseFaces" aria-haspopup="dialog">
+ <span id="faceStack"></span><b>角色库</b><span class="gap"></span><span>10 个角色　›</span>
+</button>
+<dialog id="faceLibrary" aria-labelledby="faceHeading">
+ <div class="row"><h2 id="faceHeading">选择角色</h2><span class="gap"></span><button data-close data-i="x" title="关闭角色库"></button></div>
+ <p>点击头像换角，保留当前台词、语言、声音和动作。</p>
+ <div id="faceGrid"></div>
+ <div class="row" id="faceBar">
+  <label><input type="checkbox" id="matchVoice">同时换成角色推荐声</label>
+  <span class="gap"></span><button class="dark" id="faceImport" data-i="plus">导入自己的图片</button>
+ </div>
+ <small id="faceHint">切换推荐声会重新载入预制剧本。八个图片导入名额独立保留。</small>
+</dialog>
+
+  <div id="adjustRow" hidden><button id="adjust">校正五官</button><button id="forget">移除角色</button></div>
+  <div id="cast"><button id="audition" title="静音试看，不改剧本" data-i="play">试镜 6 秒</button><small>眨眼 · 转头 · 点头 · 摇头</small></div>
+  <hr>
+  <div class="section row"><h2>剧本 <small id="count"></small></h2><button id="add" title="在当前句后插入" data-i="plus" class="lite">加一句</button></div>
+  <div id="lines" role="list" aria-label="可排序的剧本"></div>
+  <div class="tools"><button id="up" data-i="up" title="前移"></button><button id="down" data-i="down" title="后移"></button><button id="copy" data-i="copy" title="复制这句"></button><button id="trash" data-i="trash" title="删除这句"></button><div class="gap"></div><button id="script" data-i="list">粘贴剧本</button></div>
+ </aside>
+ <article>
+  <div class="theatre">
+   <div id="stage" tabindex="-1">
+    <div class="meta"><span class="bulb"></span><span id="indicator">电脑预演</span><span class="gap"></span><span id="shot"></span><button id="focus" title="全屏拍摄 · 点画面重演，Esc 退出" aria-label="全屏拍摄" data-i="focus"></button></div>
+    <div class="stand"><div class="pool"></div>
+      <div class="bot"><div id="head"><div class="ear l"></div><div class="ear r"></div>
+       <canvas id="face" width="640" height="480" aria-label="角色表演"></canvas>
+       <div class="chin"><i></i><i></i><i></i></div>
+      </div><div class="feet"></div></div>
+    </div>
+    <div id="cue" hidden></div><div id="caption"></div><div id="trialLabel" hidden></div>
+<div id="dropHint" hidden>松开放入角色图片</div>
+   </div>
+   <div class="transport">
+    <div class="row">
+     <button id="prev" data-i="prev" title="上一句"></button><button class="play" id="play" data-i="play">试演本句</button><button id="next" data-i="next" title="下一句"></button>
+     <button id="stop" data-i="stop" title="停止并回到本句开头"></button>
+     <div class="gap"></div><button id="all" data-i="film">从头试演</button><button id="duet" data-i="duet">对戏</button>
+    </div>
+    <div id="clock"><canvas width="1200" height="60" id="wave"></canvas><input type="range" aria-label="预览进度" id="seek" value="0" min="0" max="1000"><div id="marker"></div></div>
+    <div class="row"><small id="foot"></small><output id="time"></output></div>
+   </div>
+  </div>
+  <div class="panel scriptbox">
+   <div class="row"><div id="roles" class="pills"><button id="speak">角色说</button><button id="listen">我说</button></div><div class="gap"></div>
+   <button id="make" class="link" data-i="magic">按语气试排</button><button class="link" data-i="volume" id="audioLink">配音</button></div>
+   <textarea id="words" maxlength="480" rows="2" placeholder="写一句想让角色说的话…" aria-label="本句台词"></textarea>
+   <div id="dubbing"><button id="localFile" data-i="folder" class="lite">导入音频</button><button id="recordHere" title="录制当前句，替换本句声音，可撤销">录一句</button><small id="context"></small></div>
+  </div>
+ </article>
+ <aside class="panel right">
+  <div id="tabs"><button id="actTab" class="on" data-i="slate">表演</button><button id="soundTab" data-i="volume">声音与留白</button></div>
+  <div id="act" class="scroll">
+   <div class="row"><h3>表情</h3><small id="beatTime"></small></div><div id="expressions"></div>
+   <div class="row"><h3>眼神</h3><small>以画面为准</small></div><div id="eyes" class="group"></div>
+   <div class="row"><h3>头部动作</h3><small>点击即预演</small></div><div id="motion" class="group"></div>
+   <div class="row"><h3>灯光</h3><select id="shine" aria-label="光效"><option value="flash">亮一下</option><option value="stay">常亮</option><option value="pulse">呼吸</option></select></div><div id="lights"></div>
+   <div class="row"><h3>这一句的变化</h3><button id="beatAdd" class="link" data-i="plus">加变化</button></div>
+   <div id="beats"></div><div id="beatEdit" class="row"><input id="position" type="range" min="2" max="98" value="40" aria-label="变化位置"><button id="beatDel" title="移除这个变化" data-i="trash"></button></div>
+   <details><summary>微调五官与动作时机</summary><div id="fine"></div></details>
+  </div>
+  <div id="sound" class="scroll" hidden>
+   <h3>这一句的声音</h3>
+   <select id="soundType" class="field" aria-label="声音来源"></select>
+   <p id="clipInfo"></p><div class="row"><button id="pickAudio" class="lite" data-i="folder">导入录音</button><button id="detach">移除录音</button></div>
+   <hr><h3>这句的节奏</h3><div id="timing"></div>
+   <p id="timingHelp"></p>
+  </div>
+ </aside>
+</main>
+<footer><span>Rivet Studio　0.4.0-rc.3</span><span>空格 试演或暂停　　← → 换句　　Esc 停止</span><button id="help">使用说明</button></footer>
+<dialog id="paste"><div class="row"><h2>粘贴剧本</h2><button data-close data-i="x" title="关闭"></button></div><p>一句一行。「我：」开头的行由你说，其他行由角色表演。只排动作，不生成声音。</p><textarea rows="6" id="batch" placeholder="我：准备好了吗？&#10;角色：等一下……&#10;角色：我想到了！"></textarea><button id="useScript" class="dark">添加到剧本末尾</button></dialog>
+<dialog id="library"><div class="row"><h2>开始创作</h2><button data-close data-i="x" title="关闭"></button></div><p>新建空白剧本前请保存当前作品。</p><label id="reuseLabel" hidden><input type="checkbox" id="keepActor" checked> 换剧本时沿用我的角色和校正结果</label><div id="presets"></div></dialog>
+<dialog id="utility"><div class="row"><h2>作品与使用说明</h2><button data-close data-i="x" title="关闭"></button></div>
+ <div id="tips"></div>
+ <div class="row"><button id="plan" class="dark" data-i="save">导出排练单</button><button id="subs" class="lite">参考字幕 SRT</button></div></dialog>
+<dialog id="usb">
+ <div class="row"><h2>连接 StackChan</h2><button data-close data-i="x" title="关闭"></button></div>
+ <p>适用 M5Stack K151 和配套 RS2 试验固件。原厂 Dance 和旧版 FILM1 不兼容。请用桌面 Chrome 或 Edge、USB 数据线。这里不会刷机。没连接也可以点「离线预检」。</p>
+ <div class="row"><button id="connect" class="dark">选择 USB 设备</button><button id="disconnect">断开</button></div><hr>
+ <div class="row"><select id="scope" aria-label="发送范围"><option value="line">当前一句</option><option value="all">整部作品</option></select>
+ <label><input type="checkbox" id="motor"> 包含小幅头部动作</label></div>
+ <p>默认仅屏幕、声音和灯光。机身放稳，正对前方，留出线缆和转动空间。只在明确开始后演出。轻触机身屏幕或按 Esc 停止。请保持页面在前台。</p>
+ <div id="connection" role="status">未连接</div><progress id="transfer" max="1" value="0"></progress>
+ <div class="row"><button id="preflight" title="不连接 USB，先核对这段戏" class="lite">离线预检</button><button id="preload" class="lite">预装</button><button id="go" class="dark">开始演出</button><button id="abort" class="danger">停止</button></div>
+ <p>单次最长 40 秒、4 MiB。超限时请逐句演出。选择整部时，“我说”按预设时长留白。每次演出后需重新预装。</p>
+</dialog>
+<dialog id="working"><h2 id="workTitle"></h2><p id="workMsg"></p><div class="row"><button id="finishRec" class="dark">完成并试演</button><button id="cancelWork">取消</button></div></dialog><dialog id="photo"><div class="row"><h2>让图片动起来</h2><button data-close data-i="x" title="取消"></button></div>
+<div class="row"><input id="name" maxlength="20" placeholder="角色名" aria-label="角色名"><button id="changePic">另选一张</button></div>
+<div class="pair"><div><canvas width="640" height="480" id="photoCanvas"></canvas><small>青色区域保持静止 · 拖画面平移，拖框右下角缩放</small></div>
+<div><canvas width="320" height="240" id="testFace"></canvas><small><button class="lite" id="checkBlink">检查闭眼</button> 看刘海和发梢</small></div></div>
+<div class="row"><span>图片缩放</span><input type="range" id="zoom" min="0.5" max="3" step=".01" value="1"><button id="fitFace" class="lite">自动取脸</button><button id="locate" class="lite">定位五官</button></div>
+<div class="row" id="protectBar"><label><input type="checkbox" id="guard" checked> 保护刘海</label><div class="pills" id="guardBtns"><button id="boxTool">移动框</button><button id="paintTool">涂保护</button><button id="eraseTool">擦除</button></div>
+<input id="guardWidth" aria-label="笔刷粗细" type="range" min="3" max="26" value="10" hidden><button id="guardUndo">撤一笔</button><button id="clearTool">清空笔迹</button></div>
+<p id="fitInfo"></p><div class="row"><button id="resetPhoto">还原摆位</button><button class="dark" id="commitPhoto">使用这个角色</button></div>
+</dialog>
+<input type="file" accept="image/png,image/jpeg,image/webp" hidden id="pic">
+<input type="file" accept="audio/*" hidden id="audio">
+<input type="file" accept=".json,application/json" hidden id="project">
+<div id="notice" role="status" hidden></div>

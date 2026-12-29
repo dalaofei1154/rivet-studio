@@ -1,0 +1,31 @@
+RIVET STUDIO   /   0.4.0-rc.3
+
+ENGLISH
+Extract the whole ZIP. Open Studio.html in desktop Google Chrome.
+Choose English and click Hands Off the Hair. The scene plays with sound.
+After “I just got it done,” pat the air above the character twice.
+Pull your hand back before the reply. Click Play again for a retake.
+Use Open editor to change the face, voice, light or movement.
+Save a .rivet.json for later. It can include your photos and recordings.
+This package plays locally. No hardware, account or speech model is needed.
+A physical K151 needs the separate experimental RS2 player. No firmware is bundled.
+
+简体中文
+先解压。把 Studio.html 拖到电脑上的 Chrome 浏览器里，选「中文」。
+点「发型要紧」。听到「刚做的发型」后，伸手到角色上方，隔空顺两下。
+在它说最后一句前把手收回去。点「再来一次」就能重拍。
+进入编辑器可换脸、换声、调灯和动作。改词后请另录或导入配音。
+保存的 .rivet.json 工程可能带有个人图片和录音，分享前请检查。
+电脑预演不用接机。K151 真机需单独的 RS2 播放程序，这个包不会刷机。
+
+日本語
+ZIP を展開して、パソコンの Chrome で Studio.html を開きます。
+「日本語」を選び、「髪にさわらないで」をクリックすると音声が流れます。
+「セットしたばっかり」の後で、頭の上を二回なでるふりをします。
+手を引いたら最後のひと言まで待ってください。「もう一度」で撮り直せます。
+エディターで顔、声、光、動きを変更できます。せりふを変えたら音声を録り直してください。
+.rivet.json には個人の画像や録音も保存されるため、共有の前に確認してください。
+パソコンだけで試せます。K151 実機用の RS2 ファームウェアは含まれません。
+
+The examples folder holds 15 optional editable projects.
+See LICENSE and CREDITS.txt before redistributing the package.

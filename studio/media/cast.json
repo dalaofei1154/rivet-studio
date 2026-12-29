@@ -1,0 +1,62 @@
+{
+  "art": {
+    "src13": "media/rivet/src13.jpg",
+    "src18": "media/rivet/src18.jpg",
+    "src46": "media/rivet/src46.jpg",
+    "wide": "media/rivet/wide.png",
+    "talk": "media/rivet/talk.png",
+    "small": "media/rivet/small.png",
+    "round": "media/rivet/round.png",
+    "sad": "media/rivet/sad.png"
+  },
+  "faces": [
+    {
+      "id": "mikan",
+      "voice": "pip",
+      "name": "蜜柑",
+      "file": "media/faces/mikan.webp"
+    },
+    {
+      "id": "pulse",
+      "voice": "relay",
+      "name": "脉冲",
+      "file": "media/faces/pulse.webp"
+    },
+    {
+      "id": "sora",
+      "voice": "salt",
+      "name": "天青",
+      "file": "media/faces/sora.webp"
+    },
+    {
+      "id": "sprout",
+      "voice": "spark",
+      "name": "青豆",
+      "file": "media/faces/sprout.webp"
+    },
+    {
+      "id": "moon",
+      "voice": "luna",
+      "name": "月团",
+      "file": "media/faces/moon.webp"
+    },
+    {
+      "id": "ink",
+      "voice": "pepper",
+      "name": "乌梅",
+      "file": "media/faces/ink.webp"
+    },
+    {
+      "id": "pebble",
+      "voice": "cedar",
+      "name": "豆沙",
+      "file": "media/faces/pebble.webp"
+    },
+    {
+      "id": "tide",
+      "voice": "amber",
+      "name": "潮生",
+      "file": "media/faces/tide.webp"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+Rivet Studio   /   Desktop edition
+
+Original code, authored scene material and rights held by the contributors
+in the supplied artwork and dialogue are offered under the attached MIT license.
+Keep that notice with copies or substantial parts of the software.
+
+Rivet and Almond were built from the project's drawings and Canvas code.
+Mikan, Pulse, Ink, Sora, Moon, Sprout, Pebble and Tide were made with
+OpenAI image generation. Code, writing and translations were AI-assisted.
+
+720 clips of synthetic speech were prepared with Qwen3-TTS VoiceDesign
+1.7B and Base 0.6B using MLX Audio. All eight fictional voices were designed
+from text. No real speaker was requested or used as a reference.
+The package omits model weights, voice references and synthesis software.
+https://github.com/QwenLM/Qwen3-TTS
+https://github.com/Neywa-Labs/mlx-audio
+
+The project is independent of M5Stack and the StackChan manufacturers.
+No rights are granted to brands, personal identities or media you add.
+No physical player or installation tool is bundled. The source repository
+contains NOTICES.md, docs/voices.md and docs/voice-inventory.csv.

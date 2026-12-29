@@ -1,0 +1,28 @@
+{
+ "faces": {
+  "mikan":["Mikan","ミカン"],"pulse":["Pulse","パルス"],"sora":["Sora","ソラ"],"sprout":["Sprout","マメ"],
+  "moon":["Moon","ツキ"],"ink":["Ink","スミ"],"pebble":["Pebble","アズキ"],"tide":["Tide","ウシオ"]
+ },
+ "voices": {
+  "pip":["Pip","ピップ","Bouncy and playful","弾むコミカルな声"],
+  "relay":["Relay","ゼロ","Retro robot announcer","レトロなロボット音声"],
+  "pepper":["Pepper","ペッパー","Low and dry","低くクールな声"],
+  "salt":["Salt","ソルト","Light and bright","軽やかな声"],
+  "luna":["Luna","ルナ","Soft and warm","優しく穏やかな声"],
+  "cedar":["Cedar","シダー","Calm with dry humor","落ち着いた低音"],
+  "spark":["Spark","スパーク","Quick and energetic","元気で軽快な声"],
+  "amber":["Amber","アンバー","Warm storyteller","温かな語り声"]
+ },
+ "scenes": {
+  "hair":["Hands Off the Hair","髪にさわらないで","Pat the air","なでるしぐさ","Reach in and pretend to pat the air above the character’s head. Keep clear of the pivot.","頭の上に手をかざし、触れずになでるふりをします。軸には触れないでください。"],
+  "access":["Access Granted","認証完了","Point at the red light","赤い光に指を近づける","Bring your finger close to the red light. Freeze when it turns blue.","赤いライトに指を近づけ、青に変わったら止めます。"],
+  "crown":["The Coronation","戴冠式","Lift the crown","王冠をかざす","Hold a paper crown above the head and follow the motion without touching it.","頭の上に紙の王冠をかざし、動きに合わせてそっと追いかけます。"],
+  "portrait":["Who Blinked?","まばたきしたのは誰？","Pose together","一緒にポーズ","Look into the camera together. Hold a pose on one and watch those eyes.","一緒にカメラを見て「いち」でポーズ。目をよく見てください。"],
+  "night":["One Last Light","最後のあかり","Dim the lamp","照明を暗くする","Dim a nearby lamp and let the little light stay on for a moment.","そばのランプを暗くして、小さな光だけをしばらく残します。"],
+  "duel":["Point & Dodge","あっち向いてホイ","Point left or right","左右を指す","Point left or right at the end of the countdown. A match means you win.","カウントの終わりに左右どちらかを指し、同じ方向を向いたらあなたの勝ち。"],
+  "luck":["A Little Luck","小さな幸運","Open your palm","手のひらを開く","Hold your palm under the light. Close your hand as the glow lands.","ライトの下で手のひらを開き、光が落ちたらそっと握ります。"],
+  "shift":["Clocking Out","もう帰ります","Tap a prop keyboard","小道具のキーを押す","Press Space on a disconnected keyboard, away from your playback controls.","演出用に接続していないキーボードのスペースキーを押します。"],
+  "toast":["Cheers!","乾杯！","Raise your cup","カップを上げる","Raise an empty cup into the shot just in time for the nod.","うなずくタイミングに合わせて空のカップを上げます。"],
+  "bite":["The Last Bite","最後のひとくち","Reach for the cookie","手を伸ばす","Reach for the last cookie and stop halfway when the actor changes their mind.","最後のクッキーに手を伸ばし、呼び止められたら途中で止めます。"]
+ }
+}

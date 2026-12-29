@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.flac binary
+*.webp binary
+*.png binary
+*.gif binary
+*.jpg binary
+*.rivet.json binary
+*.csv text eol=lf
+# Preserve the supplied upstream license bytes.
+firmware/notices/UITK.txt -text

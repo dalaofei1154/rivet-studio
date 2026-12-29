@@ -1,0 +1,336 @@
+{
+  "voices": [
+    {
+      "id": "salt",
+      "name": "海盐",
+      "description": "轻盈俏皮，笑意藏不住的年轻女声"
+    },
+    {
+      "id": "cedar",
+      "name": "雪松",
+      "description": "中低男声，越认真越好笑"
+    },
+    {
+      "id": "spark",
+      "name": "火花",
+      "description": "元气青年声，节奏明快，适合一起玩"
+    },
+    {
+      "id": "luna",
+      "name": "月白",
+      "description": "温柔舒缓的中低女声，近距离轻声夜谈，清晰不耳语"
+    },
+    {
+      "id": "relay",
+      "name": "零号",
+      "description": "克制的中性电子播报，吐字利落，略带复古机器人质感"
+    },
+    {
+      "id": "pepper",
+      "name": "黑椒",
+      "description": "低哑有棱角的成熟女声，慵懒、冷面吐槽，像时装点评"
+    },
+    {
+      "id": "amber",
+      "name": "琥珀",
+      "description": "年长男声，笑眯眯、带一点沙砾感，像讲故事的老朋友"
+    },
+    {
+      "id": "pip",
+      "name": "发条",
+      "description": "圆润略带鼻音的成年喜剧男声，弹跳、短促、嘴硬心软的小搭档"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hair",
+      "title": "发型要紧",
+      "pick": "pip",
+      "cue": "隔空摸头",
+      "hint": "手从镜头边伸来，悬在头顶轻轻顺两下。别压住转轴。",
+      "after": 2,
+      "gap": 1.6,
+      "lines": [
+        {
+          "zh": "别碰我的头。",
+          "en": "Don't touch my hair.",
+          "ja": "頭、なでないでよ。",
+          "emotion": "板着脸小声抗议"
+        },
+        {
+          "zh": "刚做的发型。",
+          "en": "I just got it done.",
+          "ja": "セットしたばっかり。",
+          "emotion": "很在乎自己造型"
+        },
+        {
+          "zh": "再摸一下。",
+          "en": "Okay, one more pat.",
+          "ja": "もう一回だけ。",
+          "emotion": "忽然放软，舍不得"
+        }
+      ]
+    },
+    {
+      "id": "access",
+      "title": "权限反转",
+      "pick": "relay",
+      "cue": "指尖靠近红灯",
+      "hint": "灯亮时手指隔空靠近灯，蓝光一亮就停住。",
+      "after": 1,
+      "gap": 1.35,
+      "lines": [
+        {
+          "zh": "请将手指靠近红灯。",
+          "en": "Hold your finger near the red light.",
+          "ja": "赤いランプに指を近づけてください。",
+          "emotion": "冷静提示"
+        },
+        {
+          "zh": "认证通过。",
+          "en": "Access granted.",
+          "ja": "認証完了。",
+          "emotion": "利落确认"
+        },
+        {
+          "zh": "现在，你是我的助理了。",
+          "en": "You're my assistant now.",
+          "ja": "これで、あなたは私の助手です。",
+          "emotion": "依旧一本正经"
+        }
+      ]
+    },
+    {
+      "id": "duel",
+      "title": "你指我躲",
+      "pick": "spark",
+      "cue": "指一个方向",
+      "hint": "横伸手指，倒数结束时向画面左或右一指。指中它转的方向就赢。",
+      "after": 2,
+      "gap": 0.85,
+      "lines": [
+        {
+          "zh": "你指，我躲。",
+          "en": "You point. I dodge.",
+          "ja": "指したほうを向いたら負けね。",
+          "emotion": "短促地发起挑战"
+        },
+        {
+          "zh": "三，二，一！",
+          "en": "Three, two, one!",
+          "ja": "さん、に、いち！",
+          "emotion": "有节奏地倒数"
+        },
+        {
+          "zh": "谁赢了？",
+          "en": "Who won?",
+          "ja": "どっちが勝った？",
+          "emotion": "好胜又好奇"
+        }
+      ]
+    },
+    {
+      "id": "crown",
+      "title": "加冕典礼",
+      "pick": "pepper",
+      "cue": "举起纸王冠",
+      "hint": "把纸王冠举在头顶上方，转头时跟着它走。",
+      "after": 1,
+      "gap": 1.7,
+      "lines": [
+        {
+          "zh": "我的王冠呢？",
+          "en": "Where's my crown?",
+          "ja": "私の王冠は？",
+          "emotion": "慢悠悠地等候"
+        },
+        {
+          "zh": "很好。",
+          "en": "Excellent.",
+          "ja": "よろしい。",
+          "emotion": "矜持地满意"
+        },
+        {
+          "zh": "昨天没给我充电的事，赦免你了。",
+          "en": "I forgive you for not charging me yesterday.",
+          "ja": "昨日、充電を忘れたことは許してあげる。",
+          "emotion": "居高临下地宽恕"
+        }
+      ]
+    },
+    {
+      "id": "portrait",
+      "title": "谁眨眼了",
+      "pick": "salt",
+      "cue": "一起看镜头",
+      "hint": "你和它一起定格，数到一时做个表情，盯住它的眼睛。",
+      "after": 2,
+      "gap": 1.25,
+      "lines": [
+        {
+          "zh": "合照不许眨眼哦。",
+          "en": "No blinking for the photo.",
+          "ja": "写真を撮るよ。まばたき禁止ね。",
+          "emotion": "郑重宣布规则"
+        },
+        {
+          "zh": "三，二，一。",
+          "en": "Three, two, one.",
+          "ja": "さん、に、いち。",
+          "emotion": "压低声音倒数"
+        },
+        {
+          "zh": "重来，我眨了。",
+          "en": "One more. I blinked.",
+          "ja": "もう一枚。まばたきしちゃった。",
+          "emotion": "自己先破功"
+        }
+      ]
+    },
+    {
+      "id": "luck",
+      "title": "掌心的好运",
+      "pick": "amber",
+      "cue": "摊开手心",
+      "hint": "掌心托在灯光下，等光落在手心里，再轻轻合拢。",
+      "after": 1,
+      "gap": 1.6,
+      "lines": [
+        {
+          "zh": "把手摊开。",
+          "en": "Hold out your hand.",
+          "ja": "手のひらを広げて。",
+          "emotion": "像要变一个小魔术"
+        },
+        {
+          "zh": "今天的好运就这么一点。",
+          "en": "That's all the luck I've got today.",
+          "ja": "今日の運は、これっぽっち。",
+          "emotion": "笑眯眯地压低声音"
+        },
+        {
+          "zh": "全给你。",
+          "en": "It's all yours.",
+          "ja": "全部あげる。",
+          "emotion": "认真又温暖"
+        }
+      ]
+    },
+    {
+      "id": "shift",
+      "title": "一键下班",
+      "pick": "cedar",
+      "cue": "按一下空格",
+      "hint": "镜头前放一把未连接的键盘，轻按一下空格。别碰正在试演的键盘。",
+      "after": 1,
+      "gap": 1.45,
+      "lines": [
+        {
+          "zh": "按一下空格，交接工作。",
+          "en": "Press the space bar to hand off your work.",
+          "ja": "スペースキーで仕事を引き継ぎます。",
+          "emotion": "严肃的办公室通知"
+        },
+        {
+          "zh": "已转交。",
+          "en": "Handed off.",
+          "ja": "引き継ぎ完了。",
+          "emotion": "一本正经地确认"
+        },
+        {
+          "zh": "接收人，明天的你。",
+          "en": "To your future self. Tomorrow morning.",
+          "ja": "引き継ぎ先は、明日のあなたです。",
+          "emotion": "冷静地揭晓"
+        }
+      ]
+    },
+    {
+      "id": "night",
+      "title": "最后一盏灯",
+      "pick": "luna",
+      "cue": "调暗台灯",
+      "hint": "在旁边把台灯调暗，让它成为画面里最后一小团光。",
+      "after": 1,
+      "gap": 2.05,
+      "lines": [
+        {
+          "zh": "你先关灯吧。",
+          "en": "Go ahead and turn off the light.",
+          "ja": "先に明かりを消していいよ。",
+          "emotion": "松弛安静的夜谈"
+        },
+        {
+          "zh": "我再陪你亮一会儿。",
+          "en": "I'll glow a little longer to keep you company.",
+          "ja": "もう少しだけ、ここで光ってるね。",
+          "emotion": "安静地陪着对方"
+        }
+      ]
+    },
+    {
+      "id": "toast",
+      "title": "碰个杯",
+      "pick": "spark",
+      "cue": "举杯",
+      "hint": "把空杯举入画面，让杯沿和它点头的时刻对上。",
+      "after": 2,
+      "gap": 1.5,
+      "lines": [
+        {
+          "zh": "歇一会儿吧。",
+          "en": "Let's take a break.",
+          "ja": "ちょっと休もうよ。",
+          "emotion": "温柔提议"
+        },
+        {
+          "zh": "你举杯，我点头。",
+          "en": "You raise your glass, I'll nod.",
+          "ja": "グラスを上げたら、うなずくね。",
+          "emotion": "一本正经地开玩笑"
+        },
+        {
+          "zh": "干杯！",
+          "en": "Cheers!",
+          "ja": "乾杯！",
+          "emotion": "雀跃祝酒"
+        }
+      ]
+    },
+    {
+      "id": "bite",
+      "title": "最后一块",
+      "pick": "cedar",
+      "cue": "伸手",
+      "hint": "伸手去拿最后一块饼干，它改口时把手停在半空。",
+      "after": 2,
+      "gap": 1.5,
+      "lines": [
+        {
+          "zh": "只剩一块了。",
+          "en": "There's just one left.",
+          "ja": "あと一個だね。",
+          "emotion": "若有所思"
+        },
+        {
+          "zh": "给你吧。",
+          "en": "You can have it.",
+          "ja": "あげるよ。",
+          "emotion": "故作大方"
+        },
+        {
+          "zh": "等等！",
+          "en": "Wait!",
+          "ja": "待って！",
+          "emotion": "突然改口"
+        },
+        {
+          "zh": "分我一小口？",
+          "en": "Can I have a tiny bite?",
+          "ja": "ひと口だけ、いい？",
+          "emotion": "试探着撒娇"
+        }
+      ]
+    }
+  ]
+}

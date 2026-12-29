@@ -1,0 +1,1342 @@
+{
+ "新建作品": [
+  "New",
+  "新規"
+ ],
+ "作品名": [
+  "Project title",
+  "作品名"
+ ],
+ "本地试演": [
+  "Offline",
+  "オフライン"
+ ],
+ "撤销 ⌘Z": [
+  "Undo",
+  "元に戻す"
+ ],
+ "重做 ⇧⌘Z": [
+  "Redo",
+  "やり直す"
+ ],
+ "连接机身": [
+  "Connect",
+  "接続"
+ ],
+ "打开": [
+  "Open",
+  "開く"
+ ],
+ "保存作品": [
+  "Save",
+  "保存"
+ ],
+ "导出与帮助": [
+  "Export and help",
+  "書き出しとヘルプ"
+ ],
+ "三语小剧场": [
+  "Scene library",
+  "シーン集"
+ ],
+ "场景": [
+  "Scene",
+  "シーン"
+ ],
+ "预制场景": [
+  "Choose a scene",
+  "シーンを選択"
+ ],
+ "语言": [
+  "Voice language",
+  "言語"
+ ],
+ "预制语言": [
+  "Spoken language",
+  "音声の言語"
+ ],
+ "声线": [
+  "Voice",
+  "声"
+ ],
+ "预制声线": [
+  "Preset voice",
+  "音色"
+ ],
+ "全屏提示": [
+  "Show cues",
+  "全画面で合図"
+ ],
+ "点画面或按空格重拍，Esc 退出": [
+  "Click or press Space to replay. Esc exits.",
+  "クリックかスペースで再演、Escで終了"
+ ],
+ "全屏拍摄": [
+  "Full screen",
+  "全画面"
+ ],
+ "从头重演，不会开启摄像头": [
+  "Replay from the beginning, camera off",
+  "最初から再演。カメラは使いません"
+ ],
+ "重拍": [
+  "Retake",
+  "再演"
+ ],
+ "全屏后点画面开演或重拍，Esc 退出": [
+  "Click the full screen to replay. Esc exits.",
+  "全画面をクリックして再演、Escで終了"
+ ],
+ "我的角色": [
+  "Cast",
+  "キャスト"
+ ],
+ "导入图片": [
+  "Import image",
+  "画像を追加"
+ ],
+ "角色库": [
+  "Character library",
+  "キャラ一覧"
+ ],
+ "10 个角色　›": [
+  "10 faces ›",
+  "10 人 ›"
+ ],
+ "选择角色": [
+  "Pick a character",
+  "キャラを選ぶ"
+ ],
+ "关闭角色库": [
+  "Close library",
+  "閉じる"
+ ],
+ "点击头像换角，保留当前台词、语言、声音和动作。": [
+  "Switch the face while keeping your script, voice, language and gestures.",
+  "顔だけを変えます。台本・言語・声・動きはそのままです。"
+ ],
+ "同时换成角色推荐声": [
+  "Also use the character’s suggested voice",
+  "キャラに合う声も使う"
+ ],
+ "导入自己的图片": [
+  "Import an image",
+  "画像を読み込む"
+ ],
+ "切换推荐声会重新载入预制剧本。八个图片导入名额独立保留。": [
+  "Suggested voices reload the script. Eight custom slots stay free.",
+  "おすすめの声は台本を再読み込みします。画像の追加枠は別に8つあります。"
+ ],
+ "校正五官": [
+  "Adjust face",
+  "顔を調整"
+ ],
+ "移除角色": [
+  "Remove",
+  "削除"
+ ],
+ "静音试看，不改剧本": [
+  "Silent preview, keeps the script",
+  "無音でプレビュー"
+ ],
+ "试镜 6 秒": [
+  "Audition · 6s",
+  "6秒の試演"
+ ],
+ "眨眼 · 转头 · 点头 · 摇头": [
+  "Blink, turn, nod and shake",
+  "まばたき・振り向き・うなずき・首振り"
+ ],
+ "剧本": [
+  "Script",
+  "台本"
+ ],
+ "在当前句后插入": [
+  "Insert after this line",
+  "この行の後に追加"
+ ],
+ "加一句": [
+  "Add line",
+  "行を追加"
+ ],
+ "可排序的剧本": [
+  "Reorder lines",
+  "行を並べ替え"
+ ],
+ "前移": [
+  "Move up",
+  "上へ"
+ ],
+ "后移": [
+  "Move down",
+  "下へ"
+ ],
+ "复制这句": [
+  "Duplicate",
+  "複製"
+ ],
+ "删除这句": [
+  "Delete line",
+  "行を削除"
+ ],
+ "粘贴剧本": [
+  "Paste script",
+  "台本を貼る"
+ ],
+ "电脑预演": [
+  "Preview",
+  "プレビュー"
+ ],
+ "全屏拍摄 · 点画面重演，Esc 退出": [
+  "Full screen. Click to replay, Esc exits.",
+  "全画面。クリックで再演、Escで終了"
+ ],
+ "角色表演": [
+  "Character preview",
+  "演技のプレビュー"
+ ],
+ "松开放入角色图片": [
+  "Drop portrait here",
+  "画像をドロップ"
+ ],
+ "上一句": [
+  "Previous",
+  "前へ"
+ ],
+ "试演本句": [
+  "Play line",
+  "行を再生"
+ ],
+ "下一句": [
+  "Next",
+  "次へ"
+ ],
+ "停止并回到本句开头": [
+  "Stop and rewind line",
+  "停止して行頭へ"
+ ],
+ "从头试演": [
+  "Play all",
+  "全体を再生"
+ ],
+ "对戏": [
+  "Duet",
+  "掛け合い"
+ ],
+ "预览进度": [
+  "Seek",
+  "再生位置"
+ ],
+ "角色说": [
+  "Actor",
+  "キャラ"
+ ],
+ "我说": [
+  "Me",
+  "自分"
+ ],
+ "按语气试排": [
+  "Auto pose",
+  "自動演出"
+ ],
+ "配音": [
+  "Audio",
+  "音声"
+ ],
+ "写一句想让角色说的话…": [
+  "Type a line…",
+  "セリフを入力…"
+ ],
+ "本句台词": [
+  "Script line",
+  "セリフ"
+ ],
+ "导入音频": [
+  "Import audio",
+  "音声追加"
+ ],
+ "录制当前句，替换本句声音，可撤销": [
+  "Replace this line with a recording. Undo available.",
+  "録音で上書き。元に戻せます"
+ ],
+ "录一句": [
+  "Record",
+  "録音"
+ ],
+ "表演": [
+  "Acting",
+  "演技"
+ ],
+ "声音与留白": [
+  "Audio & timing",
+  "音声と間"
+ ],
+ "表情": [
+  "Expression",
+  "表情"
+ ],
+ "眼神": [
+  "Gaze",
+  "視線"
+ ],
+ "以画面为准": [
+  "Screen direction",
+  "画面から見た方向"
+ ],
+ "头部动作": [
+  "Head",
+  "頭の動き"
+ ],
+ "点击即预演": [
+  "Tap to preview",
+  "押して試す"
+ ],
+ "灯光": [
+  "Lights",
+  "ライト"
+ ],
+ "光效": [
+  "Effect",
+  "光り方"
+ ],
+ "亮一下": [
+  "Flash",
+  "点滅"
+ ],
+ "常亮": [
+  "Steady",
+  "点灯"
+ ],
+ "呼吸": [
+  "Pulse",
+  "ゆらぎ"
+ ],
+ "这一句的变化": [
+  "Keyframes",
+  "キーフレーム"
+ ],
+ "加变化": [
+  "Add key",
+  "追加"
+ ],
+ "变化位置": [
+  "Position",
+  "位置"
+ ],
+ "移除这个变化": [
+  "Delete keyframe",
+  "削除"
+ ],
+ "微调五官与动作时机": [
+  "Fine-tune face and timing",
+  "顔とタイミングの調整"
+ ],
+ "这一句的声音": [
+  "Line audio",
+  "この行の音声"
+ ],
+ "声音来源": [
+  "Source",
+  "音源"
+ ],
+ "导入录音": [
+  "Import",
+  "読み込む"
+ ],
+ "移除录音": [
+  "Remove audio",
+  "取り外す"
+ ],
+ "这句的节奏": [
+  "Timing",
+  "タイミング"
+ ],
+ "空格 试演或暂停　　← → 换句　　Esc 停止": [
+  "Space to play or pause　·　← → lines　·　Esc to stop",
+  "スペースで再生・一時停止　← → 行を移動　Esc 停止"
+ ],
+ "使用说明": [
+  "Help",
+  "ヘルプ"
+ ],
+ "关闭": [
+  "Close",
+  "閉じる"
+ ],
+ "一句一行。「我：」开头的行由你说，其他行由角色表演。只排动作，不生成声音。": [
+  "One line per row. Start your lines with Me: and the rest belong to the actor. Add your own audio.",
+  "1行に1セリフ。自分の行は「私：」で開始。ほかはキャラが担当します。音声は自分で追加します。"
+ ],
+ "我：准备好了吗？\n角色：等一下……\n角色：我想到了！": [
+  "Me: Ready?\nWait…\nGot it!",
+  "私：いい？\n待って…\nわかった！"
+ ],
+ "添加到剧本末尾": [
+  "Append lines",
+  "台本末尾に追加"
+ ],
+ "开始创作": [
+  "New project",
+  "新規作品"
+ ],
+ "新建空白剧本前请保存当前作品。": [
+  "Save your work before starting a new script.",
+  "新しい台本を作る前に保存してください。"
+ ],
+ "换剧本时沿用我的角色和校正结果": [
+  "Keep my cast and adjustments",
+  "キャラと調整を引き継ぐ"
+ ],
+ "作品与使用说明": [
+  "Help and export",
+  "ヘルプと書き出し"
+ ],
+ "导出排练单": [
+  "Export plan",
+  "演出表"
+ ],
+ "参考字幕 SRT": [
+  "Subtitles · SRT",
+  "字幕 SRT"
+ ],
+ "连接 StackChan": [
+  "Connect StackChan",
+  "StackChan と接続"
+ ],
+ "适用 M5Stack K151 和配套 RS2 试验固件。原厂 Dance 和旧版 FILM1 不兼容。请用桌面 Chrome 或 Edge、USB 数据线。这里不会刷机。没连接也可以点「离线预检」。": [
+  "Requires a K151 with RS2 playback firmware and a USB data cable. Stock Dance and FILM1 are incompatible. Chrome or Edge on desktop. Preflight works offline. This page cannot flash firmware.",
+  "RS2 再生用ファームウェアの K151 と USB データケーブルが必要です。純正 Dance、FILM1 は非対応。PC の Chrome か Edge を使用してください。事前確認は接続不要です。書き込み機能はありません。"
+ ],
+ "选择 USB 设备": [
+  "Select USB device",
+  "USB 機器を選ぶ"
+ ],
+ "断开": [
+  "Disconnect",
+  "切断"
+ ],
+ "发送范围": [
+  "Range",
+  "範囲"
+ ],
+ "当前一句": [
+  "This line",
+  "この行"
+ ],
+ "整部作品": [
+  "Whole scene",
+  "全体"
+ ],
+ "包含小幅头部动作": [
+  "Small head movements",
+  "頭を小さく動かす"
+ ],
+ "默认仅屏幕、声音和灯光。机身放稳，正对前方，留出线缆和转动空间。只在明确开始后演出。轻触机身屏幕或按 Esc 停止。请保持页面在前台。": [
+  "Screen, audio and lights by default. Place upright and facing forward with cable clearance. Keep this page in front. Start explicitly. Tap the device screen or press Esc to stop.",
+  "初期設定は画面・音声・ライトのみ。正面向きで安定させ、配線と可動域に余裕を持たせてください。ページは最前面に。開始を押すと再生。本体画面をタッチまたは Esc で停止。"
+ ],
+ "未连接": [
+  "Disconnected",
+  "未接続"
+ ],
+ "不连接 USB，先核对这段戏": [
+  "Check locally without connecting",
+  "USB なしで確認"
+ ],
+ "离线预检": [
+  "Preflight",
+  "事前確認"
+ ],
+ "预装": [
+  "Load",
+  "転送"
+ ],
+ "开始演出": [
+  "Start show",
+  "開始"
+ ],
+ "停止": [
+  "Stop",
+  "停止"
+ ],
+ "单次最长 40 秒、4 MiB。超限时请逐句演出。选择整部时，“我说”按预设时长留白。每次演出后需重新预装。": [
+  "Limit 40 seconds and 4 MiB. Try one line at a time if needed. Your lines use fixed pauses. Reload after each take.",
+  "40秒・4 MiB まで。超過時は1行ずつ送ってください。自分の行は固定の間になります。毎回転送が必要です。"
+ ],
+ "完成并试演": [
+  "Finish & play",
+  "完了して再生"
+ ],
+ "取消": [
+  "Cancel",
+  "キャンセル"
+ ],
+ "让图片动起来": [
+  "Animate a portrait",
+  "画像を動かす"
+ ],
+ "角色名": [
+  "Character name",
+  "キャラ名"
+ ],
+ "另选一张": [
+  "Choose another",
+  "別の画像"
+ ],
+ "青色区域保持静止 · 拖画面平移，拖框右下角缩放": [
+  "Cyan stays still. Drag the image to pan or a box corner to resize.",
+  "水色は固定。ドラッグで移動、枠の角でサイズ変更"
+ ],
+ "检查闭眼": [
+  "Test blink",
+  "まばたき確認"
+ ],
+ "看刘海和发梢": [
+  "Check the hairline",
+  "前髪を確認"
+ ],
+ "图片缩放": [
+  "Zoom",
+  "ズーム"
+ ],
+ "自动取脸": [
+  "Fit face",
+  "顔に合わせる"
+ ],
+ "定位五官": [
+  "Find features",
+  "目と口を検出"
+ ],
+ "保护刘海": [
+  "Protect hair",
+  "前髪を保護"
+ ],
+ "移动框": [
+  "Move",
+  "移動"
+ ],
+ "涂保护": [
+  "Protect",
+  "保護"
+ ],
+ "擦除": [
+  "Erase",
+  "消しゴム"
+ ],
+ "笔刷粗细": [
+  "Brush width",
+  "太さ"
+ ],
+ "撤一笔": [
+  "Undo stroke",
+  "一筆戻す"
+ ],
+ "清空笔迹": [
+  "Clear",
+  "クリア"
+ ],
+ "还原摆位": [
+  "Reset view",
+  "位置を戻す"
+ ],
+ "使用这个角色": [
+  "Use character",
+  "このキャラを使う"
+ ],
+ "放松": [
+  "Neutral",
+  "自然"
+ ],
+ "开心": [
+  "Happy",
+  "笑顔"
+ ],
+ "好奇": [
+  "Curious",
+  "興味"
+ ],
+ "惊喜": [
+  "Surprise",
+  "驚き"
+ ],
+ "思考": [
+  "Think",
+  "考え中"
+ ],
+ "无奈": [
+  "Wry",
+  "苦笑"
+ ],
+ "委屈": [
+  "Sad",
+  "悲しい"
+ ],
+ "眨眼": [
+  "Blink",
+  "まばたき"
+ ],
+ "正前": [
+  "Front",
+  "正面"
+ ],
+ "向左": [
+  "Left",
+  "左"
+ ],
+ "向右": [
+  "Right",
+  "右"
+ ],
+ "向上": [
+  "Up",
+  "上"
+ ],
+ "向下": [
+  "Down",
+  "下"
+ ],
+ "不动": [
+  "Still",
+  "静止"
+ ],
+ "抬头": [
+  "Look up",
+  "上を向く"
+ ],
+ "低头": [
+  "Look down",
+  "下を向く"
+ ],
+ "左转": [
+  "Turn left",
+  "左を向く"
+ ],
+ "右转": [
+  "Turn right",
+  "右を向く"
+ ],
+ "点头": [
+  "Nod",
+  "うなずく"
+ ],
+ "摇头": [
+  "Shake",
+  "首を振る"
+ ],
+ "琥珀": [
+  "Amber",
+  "琥珀"
+ ],
+ "珊瑚": [
+  "Coral",
+  "コーラル"
+ ],
+ "粉红": [
+  "Pink",
+  "ピンク"
+ ],
+ "浅紫": [
+  "Lilac",
+  "薄紫"
+ ],
+ "天空": [
+  "Sky",
+  "空色"
+ ],
+ "薄荷": [
+  "Mint",
+  "ミント"
+ ],
+ "暖白": [
+  "Warm",
+  "暖白"
+ ],
+ "红灯": [
+  "Red",
+  "赤"
+ ],
+ "夜灯": [
+  "Night",
+  "夜灯"
+ ],
+ "杏仁": [
+  "Almond",
+  "アーモンド"
+ ],
+ "新角色": [
+  "New face",
+  "新キャラ"
+ ],
+ "恢复试演": [
+  "Resume",
+  "再開"
+ ],
+ "已放大脸部。": [
+  "Zoomed in. ",
+  "拡大しました。"
+ ],
+ "已找到双眼和嘴。请检查闭眼时刘海是否稳定。": [
+  "Eyes and mouth found. Check the hair when blinking.",
+  "目と口を検出。まばたきで前髪を確認してください。"
+ ],
+ "定位把握较低，请核对三个框，尤其是嘴。": [
+  "Low confidence. Check all three boxes, especially the mouth.",
+  "精度が低いので特に口の枠を確認してください。"
+ ],
+ "没认准。请先放大到脸部，点「定位五官」，或直接拖动三个框。": [
+  "Try zooming in, detecting again or dragging the boxes.",
+  "拡大して再検出するか、枠をドラッグしてください。"
+ ],
+ "左眼": [
+  "Left",
+  "左目"
+ ],
+ "右眼": [
+  "Right",
+  "右目"
+ ],
+ "嘴巴": [
+  "Mouth",
+  "口"
+ ],
+ "图片过大，请先缩小": [
+  "Reduce the image size first",
+  "画像を縮小してください"
+ ],
+ "在原来的框上继续微调。": [
+  "Adjust the existing boxes.",
+  "枠を微調整できます。"
+ ],
+ "已达到 120 笔，请撤销或清空笔迹。": [
+  "120 strokes reached. Undo or clear the brush.",
+  "120筆までです。前に戻すか消去してください。"
+ ],
+ "请选择 6 MB 内的 JPG、PNG 或 WebP": [
+  "Choose a JPG, PNG or WebP up to 6 MB",
+  "6 MB 以下の JPG、PNG、WebP を選択"
+ ],
+ "换推荐声会重新载入预制剧本。角色库不占八个导入名额。": [
+  "A suggested voice reloads the script. Your eight custom slots stay free.",
+  "おすすめの声で台本を再読み込み。追加枠は8つのままです。"
+ ],
+ "可以单独换角色。预制剧场可选推荐声。": [
+  "Change faces freely. Pick a scene for suggested voices.",
+  "顔のみ変更できます。シーンの選択でおすすめの声が使えます。"
+ ],
+ "推荐 ·": [
+  "Voice ·",
+  "おすすめ ·"
+ ],
+ "沿用当前声音": [
+  "Keep voice",
+  "声はそのまま"
+ ],
+ "空白作品": [
+  "Blank project",
+  "空白の作品"
+ ],
+ "自己选头像，写下第一句，配上自己的声音": [
+  "Add a portrait, script and audio",
+  "画像・セリフ・声を追加"
+ ],
+ "我的新作品": [
+  "Untitled",
+  "無題"
+ ],
+ "文件读取失败": [
+  "Could not read file",
+  "読み込み失敗"
+ ],
+ "每段音频需在 60 秒以内，请先分句": [
+  "Split audio into clips of 60 seconds or less",
+  "音声は60秒以下に分けてください"
+ ],
+ "单部最多 8 个导入角色、80 句，素材总计约 32 MB。": [
+  "Use up to 8 custom faces, 80 lines and about 32 MB of media.",
+  "追加画像8枚、80行、素材は約32 MBまで。"
+ ],
+ "无法打开。请选用本版保存的 .rivet.json 作品。": [
+  "Open a compatible .rivet.json project.",
+  "対応する .rivet.json を開いてください。"
+ ],
+ "我": [
+  "Me",
+  "私"
+ ],
+ "停止预演": [
+  "Stop preview",
+  "停止"
+ ],
+ "结束试镜": [
+  "End audition",
+  "試演終了"
+ ],
+ "电脑试镜 · 静音": [
+  "Silent audition",
+  "無音試演"
+ ],
+ "向右看 · 转头": [
+  "Look and turn right",
+  "右を向く"
+ ],
+ "回正": [
+  "Center",
+  "正面"
+ ],
+ "载入失败，请用新版桌面 Chrome 或 Edge 打开完整 HTML。": [
+  "Open the full file in a recent desktop version of Chrome or Edge.",
+  "ファイル全体を最新のPC版 Chrome か Edge で開いてください。"
+ ],
+ "缺少分镜": [
+  "Missing choreography",
+  "演出がありません"
+ ],
+ "留白": [
+  "Pause",
+  "間"
+ ],
+ "更多配音": [
+  "Audio options",
+  "音声設定"
+ ],
+ "这一句留给你说": [
+  "Your turn",
+  "自分の番"
+ ],
+ "台词已改，旧配音暂停使用": [
+  "Edited text, voice paused",
+  "セリフ変更で音声を停止"
+ ],
+ "已录制": [
+  "Recorded",
+  "録音済み"
+ ],
+ "已有声音 · 改字只改字幕": [
+  "Your audio stays when you edit captions",
+  "字幕を変更しても録音はそのままです"
+ ],
+ "可自录或导入本地音频": [
+  "Import or record audio",
+  "音声追加または録音"
+ ],
+ "这个浏览器不支持录音。请用桌面 Chrome 或导入音频。": [
+  "Recording unavailable. Try desktop Chrome or import audio.",
+  "録音非対応です。PC 版 Chrome か音声読み込みを使用してください。"
+ ],
+ "录制这一句": [
+  "Record line",
+  "録音"
+ ],
+ "请允许使用麦克风。录音仅保留在当前作品中。": [
+  "Allow microphone access. Audio stays in this project.",
+  "マイクを許可してください。録音はこの作品内に保存されます。"
+ ],
+ "录音中断，原有声音保留。": [
+  "Recording interrupted. Original audio kept.",
+  "録音中断。元の音声は残ります。"
+ ],
+ "没听清，请再录一次。": [
+  "Try recording again.",
+  "もう一度録音してください。"
+ ],
+ "作品太大，请缩短录音。": [
+  "Shorten this recording.",
+  "録音を短くしてください。"
+ ],
+ "录音太轻或未能解码，请重录。": [
+  "Too quiet or unsupported format. Try again.",
+  "音量が小さいか非対応形式です。"
+ ],
+ "录音": [
+  "Recording",
+  "録音"
+ ],
+ "/ 50 秒": [
+  "/ 50 s",
+  "/ 50 秒"
+ ],
+ "麦克风不可用，请导入本地音频。": [
+  "No microphone. Import local audio instead.",
+  "マイクが使えません。音声を読み込んでください。"
+ ],
+ "导演推荐": [
+  "Suggested",
+  "おすすめ"
+ ],
+ "✓ 推荐声 ·": [
+  "✓ Pick ·",
+  "✓ 推奨 ·"
+ ],
+ "用推荐声 ·": [
+  "Use ·",
+  "推奨 ·"
+ ],
+ "自由创作": [
+  "Custom",
+  "自由制作"
+ ],
+ "选择预制场景可回到三语剧场，保留当前角色。": [
+  "Pick a scene to keep this character and replace the script.",
+  "シーン選択で顔を残して台本を変更。"
+ ],
+ "自定义 · 换版前可先保存": [
+  "Custom · Save before switching",
+  "変更済み・切り替え前に保存"
+ ],
+ "第": [
+  "Line",
+  "第"
+ ],
+ "句后 ·": [
+  "then",
+  "行後"
+ ],
+ "秒": [
+  "s",
+  "秒"
+ ],
+ "秒　·": [
+  "s ·",
+  "秒 ·"
+ ],
+ "已调整剧本或配音": [
+  "Modified script or audio",
+  "編集済み"
+ ],
+ "改词后请自录或导入新音频": [
+  "Import or record a new line",
+  "録音か音声追加が必要です"
+ ],
+ "预制 ·": [
+  "Preset ·",
+  "収録 ·"
+ ],
+ "当前句静音": [
+  "Muted",
+  "無音"
+ ],
+ "替换当前剧本、声音和动作，保留头像。可撤销。继续吗？取消可先保存作品。": [
+  "Replace lines, voices and moves with a preset? You can undo this or cancel and save first.",
+  "台本・声・動きを置き換えますか？元に戻せます。キャンセルして先に保存できます。"
+ ],
+ "此组合载入失败，请检查声音包和分镜。": [
+  "This combination could not load.",
+  "読み込みに失敗しました。"
+ ],
+ "接下一句": [
+  "Next line",
+  "次の行"
+ ],
+ "暂停": [
+  "Pause",
+  "一時停止"
+ ],
+ "继续": [
+  "Resume",
+  "再開"
+ ],
+ "轮到你了 · 空格接戏": [
+  "Your turn · Space to continue",
+  "自分の番・スペースで続行"
+ ],
+ "对戏中": [
+  "Duet",
+  "掛け合い"
+ ],
+ "连演中": [
+  "Playing all",
+  "全体再生"
+ ],
+ "试演中": [
+  "Playing",
+  "再生中"
+ ],
+ "等你说完，按空格继续": [
+  "Press Space after your line",
+  "話し終えたらスペース"
+ ],
+ "听你说 · 角色不发声": [
+  "Your turn · Actor silent",
+  "自分の番・キャラは無音"
+ ],
+ "按音量驱动口型": [
+  "Lip sync follows volume",
+  "音量に合わせて口が動きます"
+ ],
+ "无声排练 · 可导入录音": [
+  "Silent · Import audio",
+  "無音・音声を追加"
+ ],
+ "浏览器无法开始播放，请检查音频设置。": [
+  "Check your browser audio settings.",
+  "ブラウザーの音声設定を確認してください。"
+ ],
+ "有改动": [
+  "Edited",
+  "編集中"
+ ],
+ "本地作品": [
+  "Local",
+  "ローカル"
+ ],
+ "你  ·": [
+  "You ·",
+  "自分 ·"
+ ],
+ "演到这一句时等你说话": [
+  "Your turn",
+  "自分の番"
+ ],
+ "改文字只改字幕，录音保持原样": [
+  "Edits change captions only",
+  "字幕だけ変更します"
+ ],
+ "台词只作字幕，可在「声音」导入音频": [
+  "Caption only. Add your own audio.",
+  "字幕のみ。音声を追加できます。"
+ ],
+ "设置留白": [
+  "Timing",
+  "間の設定"
+ ],
+ "换录音 ·": [
+  "Replace ·",
+  "変更 ·"
+ ],
+ "句": [
+  "lines",
+  "行"
+ ],
+ "写下第一句…": [
+  "Type your first line…",
+  "最初のセリフ…"
+ ],
+ "开场": [
+  "Start",
+  "開始"
+ ],
+ "段 ·": [
+  "·",
+  "·"
+ ],
+ "眼睛开合": [
+  "Eye opening",
+  "目の開き"
+ ],
+ "眉毛高低": [
+  "Brows",
+  "眉の高さ"
+ ],
+ "嘴角弧度": [
+  "Smile",
+  "口角"
+ ],
+ "动作延后": [
+  "Motion delay",
+  "動作の遅れ"
+ ],
+ "亮灯延后": [
+  "Light delay",
+  "点灯の遅れ"
+ ],
+ "无声排练": [
+  "Silent",
+  "無音"
+ ],
+ "使用本句的录音": [
+  "Recorded audio",
+  "録音を使用"
+ ],
+ "这句由你说。对戏模式会等你按空格。": [
+  "Your turn. Duet waits for Space.",
+  "自分の番。掛け合いではスペースを待ちます。"
+ ],
+ "已载入": [
+  "Loaded",
+  "読込済み"
+ ],
+ "本地音频。": [
+  "local audio.",
+  "音声。"
+ ],
+ "示例音频。": [
+  "sample.",
+  "サンプル。"
+ ],
+ "从电脑选择你自己制作的音频。推荐 WAV 或 MP3，最长 60 秒、8 MB。": [
+  "Import a WAV or MP3 up to 60 seconds and 8 MB.",
+  "60秒・8 MB以下のWAVかMP3を選択。"
+ ],
+ "台词已改，旧配音暂停。可录一句或导入自己的新音频。": [
+  "Text changed. Record or import to replace the paused voice.",
+  "変更のため元の音声を停止。録音または読み込みをしてください。"
+ ],
+ "开头留白": [
+  "Lead-in",
+  "冒頭の間"
+ ],
+ "结尾留白": [
+  "Tail",
+  "末尾の間"
+ ],
+ "嘴巴开合": [
+  "Mouth opening",
+  "口の開き"
+ ],
+ "无声时长": [
+  "Hold",
+  "静止時間"
+ ],
+ "支持浏览器能解码的本地录音。人声越干净，口型越自然。留白会改变整句时长，表演变化按比例跟随。": [
+  "Clear speech helps lip sync. Pauses rescale the keyframes.",
+  "明瞭な声がおすすめ。間を変えると動きの位置も変わります。"
+ ],
+ "已按关键词和标点试排本句。可撤销。": [
+  "Poses suggested from keywords and punctuation. Undo available.",
+  "キーワードと句読点で演出。元に戻せます。"
+ ],
+ "请选择小于 8 MB 的音频文件": [
+  "Choose audio under 8 MB",
+  "8 MB以下の音声を選択"
+ ],
+ "选中句已经变化，请重新导入": [
+  "Line changed. Import again.",
+  "行が変わりました。再度読み込んでください。"
+ ],
+ "已将录音放入当前句": [
+  "Audio added",
+  "音声を追加しました"
+ ],
+ "音频无法导入，请尝试 8 MB 内的 WAV 或 MP3": [
+  "Try a WAV or MP3 up to 8 MB",
+  "8 MB 以下の WAV か MP3 を選択"
+ ],
+ "请每句一行，不超过 480 字，全剧最多 80 句。": [
+  "Use up to 80 lines, 480 characters each.",
+  "1行480字、80行まで。"
+ ],
+ "当前作品有未保存的改动。确定放弃并切换吗？": [
+  "Discard unsaved changes?",
+  "未保存の変更を破棄しますか？"
+ ],
+ "已请求下载作品，请保留下载的文件。": [
+  "Download requested. Keep the project file.",
+  "ダウンロードした作品を保管してください。"
+ ],
+ "文件超过 48 MB": [
+  "File exceeds 48 MB",
+  "48 MB 超過"
+ ],
+ "角色原图过大": [
+  "Image too large",
+  "画像が大きすぎます"
+ ],
+ "已打开作品": [
+  "Project opened",
+  "作品を開きました"
+ ],
+ "无法打开文件。请选择本版保存的完整 .rivet.json 工程。": [
+  "Choose a complete .rivet.json project.",
+  "完全な .rivet.json ファイルを選択。"
+ ],
+ "超过 40 秒，请改选当前一句，或缩短录音。": [
+  "Over 40 seconds. Use a shorter clip or send one line.",
+  "40秒以内に短縮または1行を選択。"
+ ],
+ "头部动作需相隔至少 2 秒，最后一个动作后留 1.8 秒。请调时机、增加结尾留白或取消头部动作。": [
+  "Allow 2 seconds between gestures and 1.8 seconds after the last one. Adjust the timing or turn off head movement.",
+  "動きの間に2秒、最後の動きの後に1.8秒必要です。間を調整するか動作をオフにしてください。"
+ ],
+ "演出大于 4 MiB，请用单句模式或缩短录音。": [
+  "Over 4 MiB. Use one line or shorter audio.",
+  "4 MiB超過。1行を選ぶか音声を短くしてください。"
+ ],
+ "机身 ·": [
+  "Device ·",
+  "本体 ·"
+ ],
+ "已连": [
+  "Linked",
+  "接続済"
+ ],
+ "就绪": [
+  "Ready",
+  "準備完了"
+ ],
+ "演出中": [
+  "Playing",
+  "再生中"
+ ],
+ "通信中": [
+  "Busy",
+  "通信中"
+ ],
+ "通信已结束": [
+  "Communication ended",
+  "通信終了"
+ ],
+ "已断开": [
+  "Disconnected",
+  "切断済み"
+ ],
+ "正在断开…": [
+  "Disconnecting…",
+  "切断中…"
+ ],
+ "机身已停止。": [
+  "Device stopped.",
+  "本体停止。"
+ ],
+ "设备拒绝或已停机 ·": [
+  "Stopped or rejected ·",
+  "拒否または停止 ·"
+ ],
+ "。请检查原厂校准和摆位，或取消头部动作。": [
+  ". Check calibration and position, or disable head movement.",
+  "。姿勢と校正を確認するか動作をオフにしてください。"
+ ],
+ "演出中 · 轴反馈": [
+  "Playing · motion feedback",
+  "再生中・動作応答"
+ ],
+ "段，最新位置": [
+  "steps, latest position",
+  "区間、現在位置"
+ ],
+ "机身报结束 ·": [
+  "Device finished ·",
+  "本体終了 ·"
+ ],
+ "帧，": [
+  "frames,",
+  "フレーム、"
+ ],
+ "个动作，部分行程": [
+  "moves, limited travel on",
+  "動作、制限された動き"
+ ],
+ "段。请核对实拍效果。": [
+  "steps. Check your footage.",
+  "区間。撮影結果を確認してください。"
+ ],
+ "回执不完整，无法确认演出结果。": [
+  "Cannot verify playback due to an incomplete receipt.",
+  "応答が不完全なため、再生結果を確認できません。"
+ ],
+ "连接丢失，未确认执行结果。": [
+  "Connection lost. Result unknown.",
+  "接続喪失。結果不明。"
+ ],
+ "未收到": [
+  "No reply",
+  "応答なし"
+ ],
+ "。核对 RS2 固件和 USB 连接。": [
+  ". Check RS2 firmware and USB.",
+  "。RS2 と USB 接続を確認してください。"
+ ],
+ "连接失败": [
+  "Connection failed",
+  "接続失敗"
+ ],
+ "电脑预演不占用串口。确认播放固件是 RS2 后再选择设备。": [
+  "Preview works without USB. Confirm RS2 playback firmware before selecting a device.",
+  "PC プレビューは接続不要。RS2 再生ファームウェアを確認して接続してください。"
+ ],
+ "当前没有 Web Serial。请使用新版桌面 Chrome 或 Edge。": [
+  "Web Serial unavailable. Use recent desktop Chrome or Edge.",
+  "PC 版 Chrome または Edge を使用してください。"
+ ],
+ "请选择 K151 的 USB 串口…": [
+  "Select the K151 USB port…",
+  "K151 の USB を選択…"
+ ],
+ "K151 · RS2 已确认，请准备演出。": [
+  "K151 · RS2 confirmed. Ready to load.",
+  "K151 · RS2 確認済み。転送できます。"
+ ],
+ "按机身格式试排中，未发送…": [
+  "Checking locally, nothing sent…",
+  "オフライン確認中、未送信…"
+ ],
+ "已取消": [
+  "Cancelled",
+  "キャンセル済み"
+ ],
+ "离线预检通过 ·": [
+  "Preflight OK ·",
+  "確認完了 ·"
+ ],
+ "秒，": [
+  "s,",
+  "秒、"
+ ],
+ "次动作。": [
+  "moves.",
+  "動作。"
+ ],
+ "句有音频。尚未发送。": [
+  "voiced lines. Nothing sent.",
+  "音声行。未送信。"
+ ],
+ "正在准备图片、口型和音轨…": [
+  "Preparing video and audio…",
+  "映像と音声を準備中…"
+ ],
+ "传送到临时内存 ·": [
+  "Loading into RAM ·",
+  "メモリに転送中 ·"
+ ],
+ "预装完成，还没开演。": [
+  "Loaded, waiting for start.",
+  "転送済み、開始待ち。"
+ ],
+ "个头部动作。请在两分钟内点开始。": [
+  "moves. Start within two minutes.",
+  "動作。2分以内に開始。"
+ ],
+ "等待机身确认…": [
+  "Waiting for device…",
+  "本体の応答待ち…"
+ ],
+ "机身报开始，等待结束回执…": [
+  "Device started. Waiting for completion…",
+  "開始確認。完了待ち…"
+ ],
+ "结束回执超时，连接已停止。": [
+  "No completion receipt. Disconnected.",
+  "終了応答なし。切断しました。"
+ ],
+ "已取消，连接已断开。请核对机身已停止。": [
+  "Cancelled and disconnected. Check that the device stopped.",
+  "中止し切断しました。本体の停止を確認してください。"
+ ],
+ "页面进入后台，已中断。": [
+  "Page hidden. Disconnected.",
+  "ページが非表示のため中断しました。"
+ ],
+ "首页": [
+  "Scenes",
+  "ホーム"
+ ],
+ "音色": [
+  "Voice",
+  "声"
+ ],
+ "秒钟": [
+  "s",
+  "秒"
+ ],
+ "本机": [
+  "Local",
+  "ローカル"
+ ],
+ "角色": [
+  "Cast",
+  "キャスト"
+ ],
+ "其他剧本": [
+  "Custom",
+  "カスタム"
+ ]
+}
