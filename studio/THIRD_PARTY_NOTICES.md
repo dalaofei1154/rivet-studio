@@ -13,10 +13,22 @@ The Studio bundle uses project JavaScript, HTML, CSS, original interface drawing
 
 ## Artwork and dialogue
 
-- Rivet uses three face plates and five mouth references from the project's own art. Almond is drawn with Canvas. Eight additional fictional portraits were created with OpenAI image generation for this project and are supplied as WebP files.
+- We prepared Rivet’s three face plates and five mouth references from our earlier AI-assisted character artwork. Almond is drawn with Canvas. Eight additional fictional portraits were created with OpenAI image generation for this project and converted to WebP using [sharp](https://github.com/lovell/sharp). The editor ships the images and does not require sharp.
 - [The dialogue credits](../docs/voices.md) cover Qwen3-TTS, MLX Audio, pronunciation checks and the 720 synthetic clips. [The inventory](../docs/voice-inventory.csv) lists audio file hashes and decoded PCM hashes.
 - [SoundFile](https://github.com/bastibe/python-soundfile) 0.14.0 and [libsndfile](https://github.com/libsndfile/libsndfile) 1.2.2 encoded the production files. The browser decodes the [FLAC format](https://xiph.org/flac/license.html). The software used to produce those files is outside the build and is not redistributed here.
 
-## Related projects
+## Design references
 
-[IKI](https://github.com/zeikar/iki), [StackChan Face Editor](https://github.com/zziying/stackchan-face-editor) and [Kawaii Home Studio](https://github.com/yossitv/kawaii-home-studio) informed our research on animating a still image, editable facial features and scene direction. The editor uses its own implementation and does not include their code or sample characters. [Stack-chan](https://github.com/stack-chan/stack-chan) and [M5Stack](https://github.com/m5stack/StackChan) provide the hardware context. Their names identify compatibility and do not imply affiliation.
+Thank you to the creators who shared how they bring a character to life. We studied the following projects while designing the editor and timing performances. The editor uses its own implementation and includes none of their source files or sample characters.
+
+| Project and creator | What we studied |
+| --- | --- |
+| [IKI](https://github.com/zeikar/iki) by zeikar | How to animate a character from one still image. |
+| [StackChan Face Editor](https://github.com/zziying/stackchan-face-editor) by zziying | How to let people adjust individual facial features. |
+| [M5Stack-Avatar](https://github.com/stack-chan/m5stack-avatar) by Shinya Ishikawa | How to control the eyes and mouth independently. |
+| [M5Stack-Avatar-collection](https://github.com/mongonta0716/M5Stack-Avatar-collection) by Takao Akaki (mongonta0716) | How to assemble a face from layers of bitmap artwork. |
+| [lvgl_kawaii_face](https://github.com/0015/lvgl_kawaii_face) by Eric Nam (0015) | How to transition between expressions. |
+| [Kawaii Home Studio](https://github.com/yossitv/kawaii-home-studio) by yossitv | How to arrange movements and expressions over time. |
+| [Dance](https://github.com/m5stack/StackChan/blob/94856a77876255ceee36f2a7ffae40f572eeb1f2/firmware/main/apps/app_dance/app_dance.cpp#L93-L115) by M5Stack | How to coordinate expressions, movement and lighting on StackChan. Studio uses its own RS2 format for playback. |
+
+Shinya Ishikawa and the [Stack-chan community](https://github.com/stack-chan/stack-chan) created the original robot. [M5Stack](https://github.com/m5stack/StackChan) provides the K151 platform. Our [firmware credits](../firmware/NOTICES.md#sources-and-adaptations) describe the code and configuration we used on the robot. Project names identify sources and compatibility without implying affiliation.

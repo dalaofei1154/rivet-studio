@@ -1,6 +1,6 @@
 # Rivet Studio
 
-[English](README.md) · [日本語](README.ja.md) · [离线版与构建](docs/download.md) · [拍摄手卡](docs/filming.md)
+[English](README.md) · [日本語](README.ja.md) · [离线版与构建](docs/download.md) · [拍摄手卡](docs/filming.md) · [致谢](#致谢)
 
 **亲手把自己的角色变成一个会说话的机器人。** 从一张画开始，给它选个声音，让它眨眨眼，再趁它停顿时伸手入镜。用电脑上的 Chrome 就能试，不用先买机器人，也不用注册。
 
@@ -66,6 +66,16 @@ Windows 用 `py -3 -B studio/build.py --output build/Studio.html`。完成后用
 Rivet Studio 来自我们给桌面机器人 Rivet 做的整套框架。我们从中取出了一小部分，原本用它让表情和动作跟上台词。为了让大家也能玩起来，我们又加了导入自己画的角色、现成小剧本和网页预演。
 
 这是第一次公开，肯定还有我们没想到的地方。换上你的角色以后，哪一刻让你笑了？又有哪一步让你卡住了？[来这里留一两句话](https://github.com/dalaofei1154/rivet-studio/issues/new?template=first-take.md)，我们会听大家的建议，继续更新。
+
+## 致谢
+
+感谢 Shinya Ishikawa 和 [Stack-chan 社区](https://github.com/stack-chan/stack-chan) 把最初的小机器人分享给大家，也感谢 [M5Stack](https://github.com/m5stack/StackChan) 提供 K151 硬件和固件。
+
+- **机身。** Yeq6X 做了一个能让 StackChan 走路的四足底座 [StackChan Strider](https://github.com/Yeq6X/stackchan-strider)。我们沿用了它的闪存分区表，还改写了 M5Stack 的功放配置逻辑，并扩展了 M5Stack 开发包里的 ftservo 舵机驱动。[这三个文件分别用了什么、改了什么](firmware/NOTICES.md#sources-and-adaptations)。
+- **表情和表演。** 我们从 [IKI](https://github.com/zeikar/iki)、[StackChan Face Editor](https://github.com/zziying/stackchan-face-editor) 和 [Kawaii Home Studio](https://github.com/yossitv/kawaii-home-studio) 学习怎样让一张画动起来、调整五官、让动作跟上台词。[七个参考作品和它们的创作者](studio/THIRD_PARTY_NOTICES.md#design-references)。
+- **声音和画稿。** 感谢 Qwen 团队、MLX Community 和 MLX Audio 的贡献者。我们用他们的成果[制作了八个音色](docs/voices.md#production-credits-and-reuse)。画稿来源和制作工具也列在[素材与许可说明](NOTICES.md)里。
+
+**我们和 [OpenAI Codex](https://openai.com/codex/) 一起做了 Rivet Studio。** 从编写编辑器和固件，到真机排错、整理使用指南，Codex 都参与了。有一次在桌上实拍，第一遍演得好好的，第二遍却怎么也开不了场。我们和 Codex 一起查了机身记录，发现播放器对开场姿势的判断太严了。
 
 ## 使用与分享
 

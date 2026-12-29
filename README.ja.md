@@ -1,6 +1,6 @@
 # Rivet Studio
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [オフライン版とビルド](docs/download.md) · [撮影のコツ](docs/filming.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [オフライン版とビルド](docs/download.md) · [撮影のコツ](docs/filming.md) · [謝辞](#謝辞)
 
 **自分のキャラクターを、おしゃべりするロボットに。** 顔の絵を 1 枚用意して、声を選び、まばたきやセリフの間に合わせて手を伸ばしてみてください。パソコンの Chrome で、実機やアカウントがなくても試せます。
 
@@ -66,6 +66,16 @@ Windows では `py -3 -B studio/build.py --output build/Studio.html` を実行�
 Rivet Studio は、私たちの卓上ロボット Rivet の仕組みから、セリフに表情や動きを合わせる部分を切り出したものです。皆さんにも気軽に試してもらえるように、自分の絵を取り込む機能や短い台本、ブラウザでのプレビューを加えました。
 
 今回が初めての一般公開です。まだ使いづらいところもあると思います。自分のキャラクターで演じてみて、思わず笑った瞬間や、操作に迷ったところがあれば、[ひと言でも教えてください](https://github.com/dalaofei1154/rivet-studio/issues/new?template=first-take.md)。皆さんの声を参考に、これからも更新を続けます。
+
+## 謝辞
+
+スタックチャンを生み出し、公開してくださった Shinya Ishikawa さんと [Stack-chan コミュニティ](https://github.com/stack-chan/stack-chan)の皆さん、そして K151 のハードウェアとファームウェアを提供してくださった [M5Stack](https://github.com/m5stack/StackChan) に感謝します。
+
+- **実機での再生。** Yeq6X さんが作った四足歩行ベース [StackChan Strider](https://github.com/Yeq6X/stackchan-strider) のフラッシュパーティション表を使っています。また、M5Stack のアンプ設定処理を応用し、同社のボードサポートパッケージに含まれる ftservo のサーボドライバーを拡張しました。[該当する三つのファイルと変更点](firmware/NOTICES.md#sources-and-adaptations)をご覧ください。
+- **表情と演出。** [IKI](https://github.com/zeikar/iki)、[StackChan Face Editor](https://github.com/zziying/stackchan-face-editor)、[Kawaii Home Studio](https://github.com/yossitv/kawaii-home-studio) から、一枚の絵を動かす方法や、目や口の調整、セリフに動きを合わせる工夫を学びました。[参考にした 7 作品と作者の皆さん](studio/THIRD_PARTY_NOTICES.md#design-references)を紹介しています。
+- **声とイラスト。** [8 種類の声の制作](docs/voices.md#production-credits-and-reuse)を支えてくださった Qwen チーム、MLX Community、MLX Audio の開発者の皆さんに感謝します。イラストの出典と制作ツールは[素材とライセンス](NOTICES.md)にまとめました。
+
+**Rivet Studio は [OpenAI Codex](https://openai.com/codex/) と一緒に作りました。** エディターやファームウェアの開発から実機の不具合調査、ガイドの執筆まで、Codex の力を借りました。机の上で撮影していたとき、1 回目はうまくいったのに、2 回目の再生が始まらないことがありました。Codex と一緒に実機の記録を調べ、再生前の姿勢チェックが厳しすぎることに気づきました。
 
 ## ライセンス
 

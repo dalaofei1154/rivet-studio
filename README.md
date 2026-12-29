@@ -1,6 +1,6 @@
 # Rivet Studio
 
-[简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Setup and offline ZIP](docs/download.md) · [Filming cues](docs/filming.md)
+[简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Setup and offline ZIP](docs/download.md) · [Filming cues](docs/filming.md) · [Acknowledgments](#acknowledgments)
 
 **Turn your own character into a talking robot.** Start with a drawing. Give it a voice, a blink and a perfectly timed change of heart. Try it in desktop Chrome without a robot or an account.
 
@@ -66,6 +66,16 @@ On Windows use `py -3 -B studio/build.py --output build/Studio.html`. Open the g
 Rivet Studio grew out of a small part of our Rivet robot framework. We used it to time expressions and movements to dialogue. To let others try it, we added a way to bring in your own drawing, ready-to-play scenes and a browser preview.
 
 This is our first public version. Some things will still feel rough. When you tried your own character, what made you smile? Where did you get stuck? [Tell us in a sentence or two](https://github.com/dalaofei1154/rivet-studio/issues/new?template=first-take.md). We’ll keep updating Studio as we learn from your feedback.
+
+## Acknowledgments
+
+Thank you to Shinya Ishikawa and the [Stack-chan community](https://github.com/stack-chan/stack-chan) for sharing the original robot, and to [M5Stack](https://github.com/m5stack/StackChan) for the K151 hardware and firmware.
+
+- **Inside the robot.** Yeq6X built a four-legged walking base called [StackChan Strider](https://github.com/Yeq6X/stackchan-strider). We reused its flash partition table. We also adapted M5Stack’s amplifier logic and extended ftservo’s driver in the M5Stack board package. [See the three files and what we changed](firmware/NOTICES.md#sources-and-adaptations).
+- **On screen.** We studied [IKI](https://github.com/zeikar/iki), [StackChan Face Editor](https://github.com/zziying/stackchan-face-editor) and [Kawaii Home Studio](https://github.com/yossitv/kawaii-home-studio) to learn how to animate a drawing, edit a face and time a gesture. [All seven design references and their creators](studio/THIRD_PARTY_NOTICES.md#design-references).
+- **Behind the voices.** Thanks to the Qwen team, MLX Community and MLX Audio contributors for the tools we used to [make the eight voices](docs/voices.md#production-credits-and-reuse). Our [credits](NOTICES.md) also cover the artwork and production tools.
+
+**Built with [OpenAI Codex](https://openai.com/codex/).** Codex helped us write the editor and firmware, debug the robot and prepare these guides. One example came from filming at our desk. The first take played, but the next one wouldn’t start. With Codex, we traced the problem to the way the player checked the robot’s starting pose.
 
 ## License and credits
 
