@@ -32,7 +32,8 @@ const {chromium}=require('playwright');
         for(let s=0;s<runs;s++)a+=6+2*dv.getUint16(a+4,true);
        }
        if(n!==size||crc32(arr)!==rec.crc)throw Error('bad upload');
-       rec.actions.push(k);size=0;emit('READY '+frames+' '+k);return
+       if(rec.mode.startsWith('d3')||rec.mode==='d4')emit('CHECK D3');
+       if(rec.mode==='d4')emit('CHECK D4');rec.actions.push(k);size=0;emit('READY '+frames+' '+k);return
       }
       let cmd=new TextDecoder().decode(d).trim();rec.log.push(cmd.split(' ')[1]);
       if(cmd==='RS2 HELLO'){
@@ -41,8 +42,14 @@ const {chromium}=require('playwright');
        if(rec.awaitIdle&&rec.mode==='busy'){emit('ERROR BUSY');return}
        if(rec.awaitIdle&&rec.mode==='late'){setTimeout(()=>{try{emit('K151 V1')}catch{}},900);return}
        rec.awaitIdle=false;emit('K151 V1')
+      }else if(cmd==='RS2 STOP'&&rec.mode==='oldCustom'){
+       emit('STOPPED 57 1 3')
       }else if(cmd.startsWith('RS2 LOAD')){
        n=0;size=+cmd.split(' ')[2];arr=new Uint8Array(size);rec.crc=parseInt(cmd.split(' ')[3],16);emit('ACK 0')
+      }else if(cmd==='RS2 GO ACT 30 10 14'||cmd==='RS2 GO WIDE'||cmd==='RS2 GO HOME'){
+       rec.go++;rec.profile=cmd;emit('CHECK HOME 412 430 '+(rec.mode==='d3miss'?'412 3':'428 1'));emit('CHECK START -2 0 0');emit('PLAYING');
+       if(rec.mode==='d3miss'){emit('SKIP 6 AXIS_REST');emit('SKIP 2 LOWER_LIMIT');emit('DONE '+frames+' 0 0 2')}
+       else{emit('STEP 5 428 450 1 32');emit('STEP 5 450 409 1 40');emit('STEP 5 409 409 3 135');emit('SKIP 2 LOWER_LIMIT');emit('DONE '+frames+' 1 1 1')}
       }else if(cmd==='RS2 GO'){
        rec.go++;
        if(rec.mode==='ok'){emit('PLAYING');emit('DONE '+frames+' 0 0')}
@@ -94,6 +101,27 @@ const {chromium}=require('playwright');
   assert.match(latest[0],/^#4 .*部分行程 3 段.*475→483.*467→470/);
   assert.match(latest[2],/^#2 /);
  }
+ await go('d3miss',true);await phase('idle');
+ assert.equal((await state()).profile,'RS2 GO HOME');assert.match(await msg(),/动作未完成/);
+ assert.match(await p.textContent('#poseSummary'),/412→412.*未到位/);
+ await p.selectOption('#yawMode','WIDE');
+ await go('d3',true);await phase('idle');assert.equal((await state()).profile,'RS2 GO WIDE');
+ assert.match(await msg(),/动作未完成/);
+ assert.match(await p.textContent('#usb details pre'),/409→409.*412→428/);
+ await p.selectOption('#yawMode','ACT');
+ await p.fill('#turnDeg','129');
+ await click('preload');await phase('idle');assert.match(await msg(),/128/);
+ await p.fill('#turnDeg','30');await p.fill('#shakeDeg','10');
+ await go('d4',true);await phase('idle');
+ assert.equal((await state()).profile,'RS2 GO ACT 30 10 14');
+ assert.match(await msg(),/动作未完成/);
+ const pre=await state();
+ await p.evaluate(()=>recTrial.mode='oldCustom');
+ await click('preload');await phase('idle');
+ assert.match(await msg(),/已取消预装.*D4.1/);
+ assert.deepEqual((await state()).log.slice(pre.log.length),['LOAD','STOP','HELLO']);
+ assert.equal((await state()).closed,0);assert(await p.isDisabled('#go'));
+ await p.selectOption('#yawMode','HOME');
  for(const head of [true,false]){
   const before=await state();
   await go('pose',head);await phase('idle');

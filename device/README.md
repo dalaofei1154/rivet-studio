@@ -2,7 +2,15 @@
 
 **Want to film right now?** [Try the hair scene on your screen](../docs/filming.md). You can change the face, rehearse and record it with a phone without installing firmware.
 
-**Already running the matching RS2 player?** Skip the installer. In desktop Chrome or Edge, open the Studio editor. Choose **Connect** and start with **This line**. Leave **Small head movements** off. Run **Preflight**, then choose **Select USB device** and pick your K151. Choose **Load → Start show**. Stay on that tab. Test **Stop** and the robot's touch stop before trying **Whole scene**. Load again for another take.
+**Already running the matching RS2 player?** Skip the installer. In desktop Chrome or Edge, open the Studio editor. Choose **Connect** and start with **This line**. Leave **Head movements** off. Run **Preflight**, then choose **Select USB device** and pick your K151. Choose **Load → Start show**. Stay on that tab. Test **Stop** and the robot's touch stop before trying **Whole scene**. Load again for another take.
+
+## Existing installations
+
+D4.1 is a separate player build. The website and desktop ZIP never update a robot. If you already have D2, you can keep using the original small movements. To switch a supported stock installation, keep your original installer and private backup, follow its restore instructions first, verify normal stock startup, then start a new installation with the D4.1 sources. Do not install over a previous RS2 app. For a custom setup use its own recovery path. If your backup or setup is uncertain, stay with the existing player and use preview.
+
+旧版可继续用原来的小动作。原厂机按原安装记录恢复并确认正常后，才可以重新评估安装。定制机请沿用自己的恢复方式，不要覆盖原备份。
+
+旧版では従来の小さな動作を使えます。出荷時のアプリを元の手順で復元し、起動を確認してから新規導入を検討してください。カスタム機では専用の復元手順を使い、バックアップを上書きしないでください。
 
 ## Before replacing the stock app
 
@@ -24,7 +32,7 @@ python3 -IB device/k151.py
 
 For hardware, [build the player from source](../firmware/README.md). Use the directory containing the matching binary and JSON receipt in place of `../build/firmware`. Only use a build you trust. A matching receipt checks integrity and source versions. It cannot establish who produced the files.
 
-New installs accept one [offline-tested application](k151.py). Two clean builds from different source folders on the same Mac produced the same 567,904-byte file with SHA-256 `516eb9701bb350e275cc4f61d948fa7aaf8ff5a73b8c5bbc98ad354888fad82a`. We have not reproduced it on Windows. If your digest differs, verify the pinned tools, library versions and line endings. With a different valid build, `check --build` still rehearses offline, then exits with an error. Stop there and check the build inputs. A successful offline check does not validate your board. Changing builds does not prevent restoring your original verified installation.
+New installs accept one [offline-tested application](k151.py). Two clean builds from different source folders on the same Mac produced the same 570,864-byte file with SHA-256 `5859bdba3b3f4d6bbdfb42583f4baff4d637b9cf2d9f96c7313eb88f5a226986`. We have not reproduced it on Windows. If your digest differs, verify the pinned tools, library versions and line endings. With a different valid build, `check --build` still rehearses offline, then exits with an error. Stop there and check the build inputs. A successful offline check does not validate your board. Changing builds does not prevent restoring your original verified installation.
 
 Install the optional [esptool 5.3.1](https://pypi.org/project/esptool/5.3.1/) dependency with Python 3.10 or newer. These setup commands use the package index. Device operations run locally.
 

@@ -8,12 +8,12 @@
 | An RS2 player already running on a K151 | Go to [First take](#first-take). No firmware update required for a basic rehearsal. |
 | A stock K151 and a way to recover it | Read the [device guide](../device/README.md) before making a build. The installer checks a narrow set of stock versions and layouts. |
 
-**Experimental.** The source was compiled on macOS and tested with simulated peripherals. One modified K151 completed [four takes](../docs/verification.md) using a separate diagnostic setup. Stock installation and recovery, touch stop and the limits of physical travel and timing still need a supervised trial. The player replaces the running application. Its regular features are unavailable until you restore that application.
+**Experimental.** The source was compiled on macOS and tested with simulated peripherals. We filmed [two scenes on one modified K151](../docs/verification.md) with D4.1 using a separate installation path. Stock installation and recovery, touch stop and the limits of physical travel and timing still need a supervised trial. The player replaces the running application. Its regular features are unavailable until you restore that application.
 
 ## First take
 
 1. Put the robot on a stable surface with room for the head and cable. Use a USB **data** cable. Quit any other program using that serial port.
-2. In the editor in desktop Chrome or Edge, select **Connect → This line**. Leave **Small head movements** unchecked. Click **Preflight**. This checks the encoding locally.
+2. In the editor in desktop Chrome or Edge, select **Connect → This line**. Leave **Head movements** unchecked. Click **Preflight**. This checks the encoding locally.
 3. Click **Select USB device**. Select your own K151 and wait for the RS2 handshake. If it fails, disconnect and check the installed application.
 4. **Load** puts the take in temporary memory. Keep the tab visible. **Start show** starts it. Check the picture, sound and lights. Test **Stop** and a tap on the robot's screen in separate takes. Check that it actually stops. Reload for each take.
 5. Try a whole scene with motion off. If you later enable movement, clear hands and props away from the pivot. A downward cue may be skipped when the head is already at the lower limit. Never force the head into position.
@@ -72,7 +72,7 @@ py -3 -IB device/k151.py check --build ../build/firmware
 
 The build exports just the app and its JSON receipt. The receipt records the exact source hashes, tool versions, full-file hash and embedded image digest. A matching receipt cannot prove who supplied it.
 
-**Expected result for this release** — 567,904 bytes and whole-file SHA-256 `516eb9701bb350e275cc4f61d948fa7aaf8ff5a73b8c5bbc98ad354888fad82a`. Two clean builds in different folders on the same Mac produced identical files. If your digest differs, the device tool allows an offline rehearsal only and reports a failed release check. Check your tool versions and library files. Do not change the installer's expected digest to get past this check.
+**Expected result for this release** — 570,864 bytes and whole-file SHA-256 `5859bdba3b3f4d6bbdfb42583f4baff4d637b9cf2d9f96c7313eb88f5a226986`. Two clean builds in different folders on the same Mac produced identical files. If your digest differs, the device tool allows an offline rehearsal only and reports a failed release check. Check your tool versions and library files. Do not change the installer's expected digest to get past this check.
 
 The last command rehearses both application slots with generated flash contents. It uses no real device and opens no port. The intermediate `rs2-work` folder is disposable. Arduino may generate a bootloader, partition table and merged image there. **Do not use these intermediate files on a robot.**
 
@@ -87,7 +87,7 @@ If you need to return to stock, use the matching installation record and its doc
 ## Playback and diagnostics
 
 - Each show is limited to **40 seconds or 4 MiB**, whichever comes first. The browser packs a 320 × 240 RGB565 image at 10 frames per second, lights, optional head cues and 16 kHz mono PCM16 audio. Use a shorter take if it exceeds either limit.
-- Head movement is optional. Each cue names a small gesture. The device reads its own factory origin, checks the idle pose and uses the stationary starting position as the gesture reference. Cues are at least 2 seconds apart with 1.8 seconds left after the last one. Torque is limited to the smaller of the existing limit and 55%. A cue is not a promise of a specific physical angle.
+- Head movement is optional. The D4.1 player supports [per-take amplitudes](../docs/hardware.md#choosing-the-motion). A legacy GO uses the local starting reference. The centering profiles use the yaw origin read from this unit and allow one pre-roll adjustment for yaw cues, only after Start. Cues are at least 2 seconds apart with 1.8 seconds left after the last one. Torque is limited to the smaller of the existing limit and 55%. Larger cues require extra time for the return. The actual angle can fall short of the target.
 - With both axes healthy, stationary and in range, a downward cue within one tick of the pitch floor is skipped. The picture, lights and audio continue. The player sends `RS2 SKIP 2 LOWER_LIMIT` without a servo command or a movement receipt. Other range errors, bad feedback, missing calibration for movement, a touch stop and a missing heartbeat still interrupt a show.
 - A show uses only temporary memory. The last displayed frame can remain visible. The application has no recording, camera, Wi-Fi or cloud feature. Use trusted local USB software. The serial protocol is unencrypted and unauthenticated.
 - Check [wire protocol and fault handling](PROTOCOL.md) for timing and receipts, [dependency notices](NOTICES.md) for reuse conditions and [the build driver](build.py) for the required flags. This source package includes no distributable board image.

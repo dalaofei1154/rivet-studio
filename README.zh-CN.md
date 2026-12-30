@@ -4,11 +4,11 @@
 
 **亲手把自己的角色变成一个会说话的机器人。** 从一张画开始，给它选个声音，让它眨眨眼，再趁它停顿时伸手入镜。用电脑上的 Chrome 就能试，不用先买机器人，也不用注册。
 
-[在线试演](https://dalaofei1154.github.io/rivet-studio/) · [下载离线版](https://github.com/dalaofei1154/rivet-studio/releases/tag/v0.4.0-rc.3) · [说说你的体验](https://github.com/dalaofei1154/rivet-studio/issues/new?template=first-take.md)
+[在线试演](https://dalaofei1154.github.io/rivet-studio/) · [下载离线版](https://github.com/dalaofei1154/rivet-studio/releases/tag/v0.4.0-rc.4) · [说说你的体验](https://github.com/dalaofei1154/rivet-studio/issues/new?template=first-take.md)
 
 **[▶ 90 秒看完从一张图到一场戏](https://dalaofei1154.github.io/rivet-studio/watch/zh.html)** · 日语配音 · 中文字幕 · [英文字幕](https://dalaofei1154.github.io/rivet-studio/watch/en.html)
 
-实拍使用开发版固件 D4.1。公开版 v0.4.0-rc.3 的头部动作幅度较小。
+[复现视频里的动作](docs/hardware.md#choosing-the-motion)需要另行安装 [RS2 D4.1 实验固件](firmware/README.md)。预装前勾选「包含头部动作」并选择「表演 · 自定幅度」。只更新网页不会升级机身。
 
 [用 Codex 或 Claude Code 上手](docs/agent.zh-CN.md)
 
@@ -16,7 +16,7 @@
 
 ## 让你的角色演《发型要紧》
 
-想离线用，解压 **Rivet-Studio-0.4.0-rc.3.zip**，打开 **Studio.html**，也可以[从源码构建](docs/download.md)。
+想离线用，解压 **Rivet-Studio-0.4.0-rc.4.zip**，打开 **Studio.html**，也可以[从源码构建](docs/download.md)。
 
 1. 选「中文」，点「发型要紧」。听到「刚做的发型」，趁 **1.6 秒** 的停顿，在它头顶隔空顺两下。等它小声说「再摸一下」。
 2. 点首页的「用自己的图片」，也可以点「进入导演台 → 导入图片」。选一张正面、睁眼、闭嘴的 PNG、JPEG 或 WebP，最大 6 MiB。
@@ -51,7 +51,7 @@
 
 ## 想在真机上演
 
-**实验支持 M5Stack StackChan K151。** 一台定制机使用 RS2 播放程序 D2 版连续演完四场。其中三次低头被跳过，一次摇头没走满。原厂机安装、恢复和真机触停仍待验证。[实测范围](docs/verification.md)
+**实验支持 M5Stack StackChan K151。** 两场视频都在同一台定制机上使用 D4.1 拍摄。原厂机安装、恢复和真机触停仍待验证。[实测范围](docs/verification.md)
 
 不接线也能点「连接机身 → 当前一句 → 离线预检」检查编码。上机前先读[机身指南](docs/hardware.md)。实演需要另行构建和安装兼容的 RS2 固件。网页不会刷机，桌面包不含固件二进制。
 

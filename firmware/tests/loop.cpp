@@ -14,7 +14,8 @@ using nvs_open_mode_t=int;
 using esp_err_t=int;
 constexpr int NVS_READONLY=0,ESP_OK=0,ESP_ERR_NOT_SUPPORTED=-1,ESP_ERR_NVS_READ_ONLY=-2;
 extern "C" int __real_nvs_open(const char*,int,int*){return cal?0:-1;}
-int nvs_get_i32(int,const char*,int32_t*v){*v=500;return 0;}
+static bool physical=false;
+int nvs_get_i32(int,const char*key,int32_t*v){*v=physical?(key[9]=='1'?430:632):500;return 0;}
 void nvs_close(int){}
 bool psramFound(){return true;}
 void* ps_malloc(size_t n){return malloc(n);}
@@ -148,7 +149,7 @@ static void floorFaults(string data){
   load(data);send("RS2 GO\n");assert(mode==Playing);
   int writes=head.bus.writes,caps=head.bus.capWrites,torque=head.bus.torqueWrites;
   switch(scenario){
-   case 1:head.bus.position[2]=509;break; // Outside the permitted range.
+   case 1:head.bus.position[2]=507;break; // Outside the permitted range.
    case 2:head.bus.position[2]=-1;break;
    case 3:head.bus.bad=true;break;
    case 4:head.bus.missing=1;break; // Yaw recheck failed.
@@ -267,6 +268,98 @@ static void yawRetakes(string data){
  resetPose();
  std::cout<<"PASS yaw limits, 20 consecutive retakes on each side, no writes outside limits\n";
 }
+static void fish(const string& data){
+ auto &b=head.bus;
+ physical=true;
+ auto play=[&](int start,int count,const string &go){
+  resetPose();b.position[1]=start;b.position[2]=642;
+  b.load=0;b.traceIndex=0;b.traceSize=count;
+  load(data);send("RS2 GO"+go+"\n");finishShow();
+  assert(!b.torque[1]&&!b.torque[2]);
+ };
+ b.trace[0]=413;b.peaks[0]=255;play(413,1,"");
+ std::cout<<"Start stall: "<<Serial.out.substr(Serial.out.find("RS2 PLAYING"))<<std::flush;
+ assert(occurrences("RS2 STEP 5 413 413 3 255")==1 && occurrences("RS2 DONE 64 2 1\n")==1);
+ b.trace[0]=419;b.trace[1]=405;b.trace[2]=405;
+ b.peaks[0]=255;b.peaks[1]=210;b.peaks[2]=135;play(412,3,"");
+ std::cout<<"Return stall: "<<Serial.out.substr(Serial.out.find("RS2 PLAYING"))<<std::flush;
+ assert(occurrences("RS2 STEP 5 412 419 9 255")==1&&occurrences("RS2 STEP 5 419 405 9 210")==1);
+ assert(occurrences("RS2 STEP 5 405 405 3 135")==1&&occurrences("RS2 DONE 64 2 3\n")==1);
+ b.trace[0]=413;b.peaks[0]=510;play(413,1,"");
+ assert(occurrences("ERROR MOTION")==1&&!occurrences("RS2 DONE"));
+ b.peaks[0]=255;play(413,1," WIDE");
+ assert(occurrences("RS2 CHECK HOME 413 430 413 3")==1&&occurrences("SKIP 6 AXIS_REST")==1);
+ assert(!occurrences("STEP 5 ")&&occurrences("DONE 64 1 0 1")==1);
+ b.trace[0]=425;play(412,1," WIDE");
+ assert(occurrences("CHECK HOME 412 430 425 2")==1&&occurrences("DONE 64 2 0")==1);
+ for(int x:{382,405,412,413,429,430,438,478}){
+  for(string go:{" HOME"," WIDE"}){
+   b.transient=1;play(x,0,go);
+   assert(occurrences("DONE 64 2 0\n")==1&&b.position[1]==430&&b.position[2]==642);
+   assert(occurrences("RS2 CHECK HOME ")==unsigned(abs(x-430)>8));
+   assert(occurrences(go==" HOME"?"446 1 ":"452 1 ")+occurrences(go==" HOME"?"414 1 ":"408 1 ")>=1);
+  }
+ }
+ for(int x:{381,479}){
+  int w=b.writes;play(x,0," WIDE");assert(b.writes==w&&occurrences("ERROR POSE")==1);
+ }
+ int w=b.writes;play(412,0," HOME\nRS2 STOP");assert(b.writes==w&&!occurrences("PLAYING"));
+ b.inMotion=true;play(412,0," HOME");b.inMotion=false;assert(b.writes==w&&occurrences("ERROR POSE")==1);
+ b.traceSize=b.traceIndex=b.load=0;physical=false;resetPose();
+ std::cout<<"PASS D3 yaw pre-roll, real stall traces, nod, load stop, invalid starts, cancellation\n";
+}
+static void acting(const string &clip){
+ auto &b=head.bus;
+ physical=true;
+ auto run=[&](const string &data,string act,int start=412){
+  resetPose();b.position[1]=start;b.position[2]=642;
+  load(data);send("RS2 GO ACT "+act+"\n");finishShow();
+  assert(!b.torque[1]&&!b.torque[2]);
+ };
+ run(clip,"30 22 14");
+ std::cout<<"D4 performance: "<<Serial.out.substr(Serial.out.find("RS2 CHECK HOME"))<<std::flush;
+ assert(occurrences("RS2 DONE 64 2 0")==1&&occurrences("STEP 5 430 500 1")==1&&
+  occurrences("STEP 5 500 360 1")==1&&occurrences("STEP 5 360 430 1")==1&&
+  occurrences("STEP 4 642 686 1")==1&&occurrences("STEP 4 686 642 1")==1);
+ // Same payload as the field failure. Keep every commanded pitch >=642.
+ for(int dx:{-8,-7,0,7,8}){
+  for(int dy:{-3,-2,-1,0,1,18,19}){
+   resetPose();b.position[1]=430+dx;b.position[2]=642+dy;
+   b.pitchMin=1024;int w=b.writes;
+   load(clip);send("RS2 GO ACT 30 22 14\n");finishShow();
+   if(dy< -2||dy>18){assert(occurrences("ERROR POSE")==1&&w==b.writes);continue;}
+   if(dx==-7&&dy==-1)std::cout<<"D4.1 regression: "<<Serial.out.substr(Serial.out.find("RS2 CHECK START"))<<std::flush;
+   assert(occurrences("DONE 64 2 0")==1 && b.position[1]==430 && b.position[2]==std::max(642,642+dy));
+   assert(b.pitchMin>=642);
+  }
+ }
+ for(string invalid:{"129 22 14","30 31 14","30 22 21","-1 22 10","120 22 14x","30 30 14"}){
+  int w=b.writes;run(clip,invalid);assert(!occurrences("PLAYING")&&b.writes==w);
+ }
+ int w=b.writes;
+ run(clip,"30 22 14\nRS2 STOP");assert(!occurrences("PLAYING")&&b.writes==w);
+ physical=false;resetPose();
+}
+static void turns(const string& data){
+ physical=true;auto &b=head.bus;
+ for(int angle:{5,12,30,45,60,90,120,128}){
+  for(int op:{3,4}){
+   string side=data;
+   auto first=(const uint8_t*)side.data();Movie m;assert(m.parse(first,side.size()));
+   for(unsigned j=0;j<m.count;j++)side[m.frame[j]-first+3]=j==0?op:0;
+   resetPose();b.position[1]=430;b.position[2]=642;
+   load(side);send("RS2 GO ACT "+std::to_string(angle)+" 22 14\n");finishShow();
+   int goal=430+(op==3?1:-1)*(angle*16/5);
+   assert(occurrences("430 "+std::to_string(goal)+" 1 0")==1&&b.position[1]==430);
+   assert(occurrences("DONE 400 1 0")==1);
+   if(angle==128){
+    load(side);send("RS2 GO ACT 128 22 14\n");loop();assert(head.axis);
+    buttonDown=true;loop();buttonDown=false;idle();assert(!b.torque[1]&&!occurrences("DONE "));
+   }
+  }
+ }
+ physical=false;resetPose();std::cout<<"PASS side turns through 128 degrees both ways, return, touch stop (mock)\n";
+}
 int main(int argc,char**argv){
  assert(argc>=5);guards();
  unsigned floorSkips=0;
@@ -278,10 +371,13 @@ int main(int argc,char**argv){
   for(int q:{0,5,6,8,11,19}){string wrong=data;wrong[q]=char(255);assert(!m.parse((const uint8_t*)wrong.data(),wrong.size()));}
   load(data,false);load(data);send("RS2 STOP\n");idle();
   if(j==1){interruptions(data);floorFaults(data);yawRetakes(data);}
+  if(j==5)fish(data);
+  if(j==4)turns(data);
+  if(j==6)acting(data);
   complete(data);
-  unsigned down=floorTest(data);if(j>4)floorSkips+=down;
+  unsigned down=floorTest(data);if(j>6)floorSkips+=down;
  }
- if(argc>5)std::cout<<"All "<<argc-5<<" additional clips completed at pitch floor ("<<floorSkips
+ if(argc>7)std::cout<<"All "<<argc-7<<" additional clips completed at pitch floor ("<<floorSkips
                      <<" down cues skipped), +1, +2 and with head movement off.\n";
  free(pixels);std::cout<<"PASS RS2 host loop, mock I/O, guards, CRC, touch, STOP, watchdog, expiry and both probes\n";
 }

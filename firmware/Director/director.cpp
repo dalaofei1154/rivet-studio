@@ -70,11 +70,12 @@ static bool readZeros(){
  if(!ok||x<80||x>940||y<30||y>930)return false;
  head.home[1]=x;head.home[2]=y+10;return true;
 }
-static const char* prepareMotion(){
+static bool pausedAxis[3]={},wide=false;
+static const char* prepareMotion(bool home){
  if(!readZeros())return "CAL";
  if(!head.arm())return "ARM";
  int x=head.pos[1],y=head.pos[2];
- if(abs(x-head.home[1])>Head::YawRest||abs(y-head.home[2])>18||y<head.home[2]-2)return "OFFSET";
+ if(abs(x-head.home[1])>(home?Head::HomeReach:Head::YawRest)||!head.pitchAtStart(y))return "OFFSET";
  // Anchor returns inside the old centre band to prevent accumulated drift.
  head.centre[1]=head.yawReference(x);head.centre[2]=std::max(y,head.home[2]);return nullptr;
 }
@@ -90,16 +91,86 @@ static void render(unsigned j){
  }
  M5.Display.pushImage(0,lo,320,hi-lo+1,(const lgfx::rgb565_t*)(pixels+lo*320));
 }
-static void launch(){
+// One user-initiated pre-roll, never on connect or upload. No automatic
+// retries. No media clock or host PING starts until PLAYING.
+static bool alignYaw(){
+ int before=head.pos[1],target=head.home[1];
+ if(abs(before-target)<=Head::HomeBand)return true;
+ head.centre[1]=before;
+ if(head.start(Head::HomeOp,5,0,55)!=Head::Start::Issued){
+  finish("ERROR ALIGN");return false;
+ }
+ uint32_t since=millis();
+ while(head.axis){
+  if(touched()||Serial.available()){finish("STOPPED");return false;}
+  if(millis()-since>1200){finish("ERROR ALIGN");return false;}
+  head.tick(millis());delay(3);
+ }
+ if(!head.armed||head.fault||!head.powered){finish("ERROR FEEDBACK");return false;}
+ const auto &v=head.log[(head.seq-1)%32];
+ Serial.printf("RS2 CHECK HOME %d %d %d %d\n",v.begin,target,v.rest,v.reason);
+ if(v.op!=Head::HomeOp || (v.reason!=1&&v.reason!=2&&v.reason!=3) ||
+    !head.quietRelease(v) || abs(v.rest-target)>Head::HomeReach ||
+    abs(v.rest-target)>abs(before-target)+1){finish("ERROR ALIGN");return false;}
+ pausedAxis[1]=v.reason==3 || abs(v.rest-target)>Head::HomeBand;
+ head.centre[1]=target;
+ return true;
+}
+// Degrees are explicit, ephemeral, and never inferred from an imported clip.
+// Budget includes both legs, reversal and release. Keep normal movies unchanged.
+struct Profile {
+ int turn,shake,nod;
+ int angle(int op)const{return op==6?shake:op==5?nod:(op==3||op==4)?turn:5;}
+ bool fits()const{
+  if(turn<5||turn>128||shake<5||shake>30||nod<5||nod>20)return false;
+  unsigned next=movie.count;
+  for(unsigned j=movie.count;j-->0;){
+   int op=movie.frame[j][3];
+   if(!op)continue;
+   int dist=Head::ticks(angle(op))*(op==6?4:2);
+   unsigned budget=(dist*1300+159)/160+(op==6?700:600);
+   if((next-j)*100<budget)return false;
+   next=j;
+  }
+  return true;
+ }
+ bool limits()const{
+  for(unsigned j=0;j<movie.count;j++){
+   int op=movie.frame[j][3],d=Head::ticks(angle(op));
+   if((op==3||op==6)&&head.home[1]+d>std::min(1000,head.upper(1)))return false;
+   if((op==4||op==6)&&head.home[1]-d<head.lower(1))return false;
+   if(op==5&&head.centre[2]+d>std::min(1000,head.upper(2)))return false;
+  }
+  return true;
+ }
+};
+static Profile profile{};
+static void launch(bool home=false,bool larger=false,Profile angles={}){
+ profile=angles;
+ if(profile.turn&&!profile.fits()){finish("ERROR TIMING");return;}
+ pausedAxis[1]=pausedAxis[2]=false;wide=larger;
+ bool yaw=false;
+ for(unsigned i=0;i<movie.count;++i){
+  unsigned op=movie.frame[i][3];
+  if(op==3||op==4||op==6)yaw=true;
+ }
+ home=home&&yaw;
  if(touched()){finish("ERROR POSE","TOUCH_BEFORE");return;}
  if(movie.moves){
-  const auto *failure=prepareMotion();
+  const auto *failure=prepareMotion(home);
   if(failure){finish("ERROR POSE",failure);return;}
+  if(profile.turn&&!profile.limits()){finish("ERROR RANGE");return;}
  }
  if(touched()){finish("ERROR POSE","TOUCH_AFTER");return;}
  // No host traffic is due between GO and PLAYING. A cancellation can arrive
  // while the powered servos are being checked, before any position request.
  if(Serial.available()){finish("STOPPED");return;}
+ if(home){
+  if(!alignYaw())return;
+  if(touched()||Serial.available()){finish("STOPPED");return;}
+  // Use the calibration for returns, including starts in the deadband.
+  head.centre[1]=head.home[1];
+ }
  if(movie.moves)Serial.printf("RS2 CHECK START %d %d %d\n",head.pos[1]-head.home[1],
                                head.pos[2]-head.home[2],head.centre[1]-head.home[1]);
  if(!M5.Speaker.begin()||!amplifierReady()){M5.Speaker.end();finish("ERROR AMP");return;}
@@ -119,7 +190,9 @@ static void advanceShow(){
   while(seq<head.seq){
    auto v=head.log[seq++%32];
    Serial.printf("RS2 STEP %d %d %d %d %d\n",v.op,v.begin,v.rest,v.reason,v.peak);
-   if(v.reason==2||v.reason==9)++partial;
+   if(v.reason==3 && head.quietRelease(v)){
+    pausedAxis[v.id]=true;++partial;
+   }else if(v.reason==2||v.reason==9)++partial;
    else if(v.reason!=1){finish("ERROR MOTION");return;}
   }
  }
@@ -132,12 +205,20 @@ static void advanceShow(){
    if(head.axis||abs(head.pos[1]-head.home[1])>48||abs(head.pos[2]-head.home[2])>36){
     finish("ERROR RANGE");return;
    }
-   auto result=head.start(op-1,5,0,55);
+   const int id=(op==3||op==4||op==6)?1:2;
+   if(pausedAxis[id]){
+    Serial.printf("RS2 SKIP %u AXIS_REST\n",op);++skipped;
+   }else{
+   int degrees=(wide&&id==1)?(op==6?7:12):5;
+   bool perform=profile.turn&&op>=3;
+   if(perform)degrees=profile.angle(op);
+   auto result=head.start(op-1,degrees,0,55,perform);
    if(result==Head::Start::AtPitchFloor){
     if(touched()){finish("STOPPED");return;}
     Serial.println("RS2 SKIP 2 LOWER_LIMIT");++skipped;
    }else if(result==Head::Start::Issued&&head.axis)++issued;
    else{finish(head.fault?"ERROR FEEDBACK":"ERROR RANGE");return;}
+   }
   }
   ++shown;
  }
@@ -174,6 +255,15 @@ static void command(const char *s){
  if(!strcmp(s,"RS2 STOP")){finish("STOPPED");return;}
  if(!healthy)return;
  if(!strcmp(s,"RS2 PING")){if(mode==Playing)tick=head.lastHost=millis();return;}
+ if(mode==Ready&&!strncmp(s,"RS2 GO ACT ",11)){
+  int turn=0,shake=0,nod=0;char extra=0;
+  if(sscanf(s+11,"%3d %2d %2d%c",&turn,&shake,&nod,&extra)!=3||turn<5){
+   finish("ERROR PROFILE");return;
+  }
+  launch(true,false,{turn,shake,nod});return;
+ }
+ if(mode==Ready&&!strcmp(s,"RS2 GO HOME")){launch(true);return;}
+ if(mode==Ready&&!strcmp(s,"RS2 GO WIDE")){launch(true,true);return;}
  if(!strcmp(s,"RS2 GO")&&mode==Ready){launch();return;}
  unsigned bytes,crc;char tail;
  if(mode==Idle&&sscanf(s,"RS2 LOAD %u %x%c",&bytes,&crc,&tail)==2&&bytes>=8&&bytes<=CAP){
@@ -189,7 +279,7 @@ void setup(){
  cfg.internal_imu=false;cfg.internal_rtc=false;
  M5.begin(cfg);Serial.setRxBufferSize(4096);Serial.begin(115200);
  M5.Display.setBrightness(100);M5.Display.fillScreen(0);
- M5.Display.setTextSize(2);M5.Display.setCursor(24,98);M5.Display.print("Rivet Studio / RS2 D2");
+ M5.Display.setTextSize(2);M5.Display.setCursor(24,98);M5.Display.print("Rivet Studio / RS2 D4.1");
  delay(350);
  if(M5.getBoard()!=lgfx::board_M5StackChan||!psramFound()||!M5.Touch.isEnabled()||M5.Display.width()!=320||M5.Display.height()!=240)return;
  if(!lamp.begin()||!lamp.digitalWrite(0,false)||!lamp.setDirection(0,true)||
@@ -211,7 +301,7 @@ void loop(){
    tick=millis();
    if(used==total){
     if(crc32(buf,total)!=digest||!movie.parse(buf,total)){finish("ERROR DATA");return;}
-    mode=Ready;tick=millis();Serial.printf("RS2 READY %u %u\n",movie.count,movie.moves);
+    mode=Ready;tick=millis();Serial.println("RS2 CHECK D3");Serial.println("RS2 CHECK D4");Serial.printf("RS2 READY %u %u\n",movie.count,movie.moves);
    }else if(n&&used%STEP==0)Serial.printf("RS2 ACK %u\n",used);
   }
  }else{

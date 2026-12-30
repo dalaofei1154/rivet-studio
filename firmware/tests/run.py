@@ -51,6 +51,8 @@ def main():
             "still": clip(1),
             "all": clip(120, [(i * 20, i + 1) for i in range(6)]),
             "limit": clip(400, [(382, 5)]),
+            "fish": clip(64, [(2, 6), (34, 5)]),
+            "emphasis": clip(64, [(14, 6), (45, 5)]),
         }.items():
             file = work / (name + ".rs2")
             file.write_bytes(data)

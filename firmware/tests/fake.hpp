@@ -16,6 +16,8 @@ namespace m5{struct PY32IOExpander_Class{enum {pull_up=1};
 };}
 constexpr int UART_NUM_1=1;
 struct BurstBus {
+ int trace[3]={},peaks[3]={},traceSize=0,traceIndex=0,transient=0;
+ int pitchMin=1024;
  int yawShort=0;int cap[3]={0,1000,1000}, capWrites=0, maxWalk=500, load=0;bool protectedNow=true,canSet=true;
  int temp=21;int position[3]={0,500,522},torque[3]={},writes=0;
  int IOTimeOut=0, missing=0, lastError=0, torqueWrites=0;
@@ -30,6 +32,7 @@ struct BurstBus {
     if(addr==48)p[0]=protectedNow;
     if(addr==56){p[4]=load>>8;p[5]=load;}
     if(addr==40){p[0]=torque[id];p[8]=1;}
+    if(addr==56&&transient>0){--transient;p[3]=50;}
     if(addr==56){p[0]=position[id]>>8;p[1]=position[id];p[6]=51;p[7]=temp;p[9]=bad;p[10]=inMotion;}
     return n;
  }
@@ -40,10 +43,13 @@ struct BurstBus {
     capWrites++;if(canSet)cap[id]=v;return 1;
  }
  int WritePos(int id,int v,int,int speed){
+    if(id==2&&torque[id])pitchMin=std::min(pitchMin,v);
     assert(speed<=160&&cap[id]<=550);
     assert(torque[id]||v==position[id]);
-    assert(abs(v-position[id])<=48);
-    if(!frozen){
+    assert(abs(v-position[id])<=(id==1?417:72));
+    if(id==1&&torque[id]&&traceIndex<traceSize){
+        position[id]=trace[traceIndex];load=peaks[traceIndex++];
+    }else if(!frozen){
         int delta=v-position[id];
         if(id==1&&yawShort)delta=(delta<0?-1:1)*std::max(0,abs(delta)-yawShort);
         position[id]+=std::clamp(delta,-maxWalk,maxWalk);

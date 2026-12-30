@@ -1,6 +1,6 @@
 # Recorded dialogue
 
-Rivet Studio 0.4.0-rc.3 includes **720 synthetic speech clips**. Choose a scene, change the voice or language, then play it again. The player uses local files. It needs no speech model, account or network connection for these performances.
+Rivet Studio 0.4.0-rc.4 includes **720 synthetic speech clips**. Choose a scene, change the voice or language, then play it again. The player uses local files. It needs no speech model, account or network connection for these performances.
 
 The [inventory](voice-inventory.csv) covers all ten scenes, including the five featured on the home screen. Each voice has 30 lines in each of Mandarin Chinese (`zh`), English (`en`) and Japanese (`ja`). The IDs are `salt`, `cedar`, `spark`, `luna`, `relay`, `pepper`, `amber` and `pip`. The [script](../studio/media/program.json) supplies the subtitles and the gaps for the person acting alongside the character.
 

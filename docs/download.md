@@ -6,7 +6,7 @@
 
 If **About → Website** is available, open it in desktop Chrome. Allow the full page to load, play **Hands Off the Hair**, then choose **Use your image**. You can [save a project](editor.md) without hardware. Use the desktop file for offline work. A hosted page may restrict recording or USB access.
 
-For the desktop file, use **Rivet-Studio-0.4.0-rc.3.zip** if provided under **Releases → v0.4.0-rc.3 → Assets**. With a source archive or checkout, use the build command below.
+For the desktop file, use **Rivet-Studio-0.4.0-rc.4.zip** if provided under **Releases → v0.4.0-rc.4 → Assets**. With a source archive or checkout, use the build command below.
 
 | Computer | Open the editor |
 | --- | --- |
@@ -26,13 +26,13 @@ If checksums are included, compare the 64-character result to the line for this 
 macOS Terminal, in the download directory
 
 ```sh
-shasum -a 256 Rivet-Studio-0.4.0-rc.3.zip
+shasum -a 256 Rivet-Studio-0.4.0-rc.4.zip
 ```
 
 Windows PowerShell, in the download directory
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\Rivet-Studio-0.4.0-rc.3.zip
+Get-FileHash -Algorithm SHA256 .\Rivet-Studio-0.4.0-rc.4.zip
 ```
 
 ## Build the desktop file from a source archive

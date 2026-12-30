@@ -4,11 +4,11 @@
 
 **Turn your own character into a talking robot.** Start with a drawing. Give it a voice, a blink and a perfectly timed change of heart. Try it in desktop Chrome without a robot or an account.
 
-[Try it in your browser](https://dalaofei1154.github.io/rivet-studio/) · [Download the offline edition](https://github.com/dalaofei1154/rivet-studio/releases/tag/v0.4.0-rc.3) · [Tell us how it went](https://github.com/dalaofei1154/rivet-studio/issues/new?template=first-take.md)
+[Try it in your browser](https://dalaofei1154.github.io/rivet-studio/) · [Download the offline edition](https://github.com/dalaofei1154/rivet-studio/releases/tag/v0.4.0-rc.4) · [Tell us how it went](https://github.com/dalaofei1154/rivet-studio/issues/new?template=first-take.md)
 
 **[▶ Watch the 90-second tutorial](https://dalaofei1154.github.io/rivet-studio/watch/en.html)** · Japanese narration · English subtitles · [Chinese subtitles](https://dalaofei1154.github.io/rivet-studio/watch/zh.html)
 
-The robot shots use experimental D4.1 firmware. The public v0.4.0-rc.3 player makes smaller movements.
+[Try the gestures from the film](docs/hardware.md#choosing-the-motion) with the experimental [RS2 D4.1 player](firmware/README.md). Select **Head movements → Performance** when loading a take. Updating the editor alone leaves the firmware unchanged.
 
 [Using Codex or Claude Code? Start here](docs/agent.md)
 
@@ -16,7 +16,7 @@ The robot shots use experimental D4.1 firmware. The public v0.4.0-rc.3 player ma
 
 ## Cast your first scene
 
-For offline use, extract **Rivet-Studio-0.4.0-rc.3.zip** and open **Studio.html**, or [build it from source](docs/download.md).
+For offline use, extract **Rivet-Studio-0.4.0-rc.4.zip** and open **Studio.html**, or [build it from source](docs/download.md).
 
 1. Choose **English** and click **Hands Off the Hair**. After “I just got it done,” you have **1.6 seconds** to pat the air twice. Wait for “Okay, one more pat.”
 2. Choose **Use your image** on the home screen, or **Open editor → Import image**. Use a front-facing PNG, JPEG or WebP up to 6 MiB, with eyes open and mouth closed.
@@ -51,7 +51,7 @@ Open the editor to try **10 scenes, 10 characters and 8 voices**. Every voice co
 
 ## Play on a robot
 
-**Experimental · M5Stack StackChan K151.** One modified unit completed four consecutive takes with the D2 revision of the RS2 player. Three downward cues were skipped and one shake fell short. Stock installation, restoration and touch stop still need physical verification. [Test details](docs/verification.md)
+**Experimental · M5Stack StackChan K151.** We filmed both scenes on one modified unit with D4.1. The stock installer, recovery and physical touch stop remain unverified. [Test details](docs/verification.md)
 
 Start with **Connect → This line → Preflight** to check encoding locally. Read the [hardware guide](docs/hardware.md) before connecting. Physical playback requires compatible RS2 firmware, built and installed separately. Studio never flashes the board. The desktop ZIP contains no firmware binary.
 

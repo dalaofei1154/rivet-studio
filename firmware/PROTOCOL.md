@@ -18,6 +18,15 @@ The browser opens the user-selected USB serial port at 115200 baud. Text lines u
 
 During upload all incoming bytes belong to the announced binary payload. Do not insert text commands. Cancel by ceasing transmission or touching the display. Inactivity during upload expires after 2.5 seconds. A prepared clip expires after 120 seconds. A playing clip stops after 1.2 seconds without a heartbeat, subject to the current I/O call completing. Touch, disconnect and browser stop are software safeguards. Their physical latency has not been measured. No take is automatically replayed.
 
+### Optional motion profiles in D4.1
+
+After the last block, the player announces `RS2 CHECK D3` and `RS2 CHECK D4` before READY. These are capability markers, not proof of a specific patch version. The payload and original GO are unchanged. Use exactly one start command per explicit user request.
+
+- `RS2 GO` uses local 5° gestures. With D3 support, `RS2 GO HOME` adds pre-roll yaw centering and `RS2 GO WIDE` adds a 7° shake and 12° turn.
+- With D4 support, `RS2 GO ACT <turn> <shake> <nod>` takes integer degrees in that order (5–128, 5–30 per side, 5–20). Up and down stay at 5°. The player checks calibration and time for each cue, including return. For ACT, allow ceil(distance × 1300 / 160) ms plus 700 ms for a shake or 600 ms otherwise. Distance is floor(degrees × 16 / 5) ticks multiplied by four for a shake or two otherwise. The payload minimum times still apply.
+- HOME, WIDE and ACT only center for horizontal cues. A deviation of 9–48 ticks allows one correction. A smaller deviation needs no pre-roll. A larger one fails the pose check. `RS2 CHECK HOME <start> <goal> <rest> <reason>` reports absolute ticks before START. If the correction falls short, the player can suspend horizontal movement. Wait for PLAYING before sending heartbeats.
+- If ACT is unavailable, cancel the prepared clip with STOP. Verify STOPPED and an idle HELLO before accepting a new load. Do not send GO automatically. PROFILE, TIMING and ALIGN indicate invalid parameters, insufficient time or a failed alignment.
+
 ### Payload
 
 All integers are little-endian. CRC-32 is the usual reflected CRC-32 used by Python's `zlib.crc32`, over the entire payload. The first eight bytes contain the four ASCII bytes `RVS2`, a 16-bit frame count from 1 to 400, and a 16-bit motion flag of 0 or 1. The total payload is at most 4 MiB.
@@ -30,12 +39,12 @@ Each span has a 32-bit pixel offset, a 16-bit nonzero pixel count and that many 
 
 An updated player may emit an informational `RS2 CHECK` line between GO and the normal response. Wait for PLAYING or the final error. Older V1 players omit these lines.
 
-- `RS2 CHECK START <x> <y> <ref>` reports yaw and pitch offsets and a yaw return reference, in encoder ticks relative to the calibrated working origin. The yaw start limit is ±32 ticks. The return reference stays within ±24 and the absolute yaw targets stay within ±40. The first yaw step is limited to 16 ticks for a 5-degree cue. A fresh yaw reading outside the start limit at a yaw cue also cancels the take. A START line alone does not confirm playback.
+- `RS2 CHECK START <x> <y> <ref>` reports yaw and pitch offsets and a yaw return reference, in encoder ticks relative to the calibrated working origin. For the original GO, the yaw start limit is ±32 ticks. The return reference stays within ±24 and the absolute yaw targets stay within ±40. The first yaw step is limited to 16 ticks for a 5-degree cue. A fresh yaw reading outside the start limit at a yaw cue also cancels the take. A START line alone does not confirm playback.
 - `RS2 CHECK CAL`, `RS2 CHECK TOUCH_BEFORE`, `RS2 CHECK TOUCH_AFTER` and `RS2 CHECK OFFSET <x> <y>` describe pre-play failures.
 - `RS2 CHECK ARM <fault> <axis> ...` includes two groups of ten raw fields, yaw first and pitch second. Each group contains reason, communication result, register, movement flag, velocity, torque, voltage, temperature, peak load and status. Unavailable readings may be −1.
 - Only an exact `RS2 ERROR POSE 0 0 0` while waiting for PLAYING permits Studio to discard the load and request HELLO on the existing connection. The user can load again after the idle reply. No GO is retried. A missing or inconsistent idle reply closes the connection.
 
-- `RS2 STEP <operation> <start> <rest> <reason> <peak-load>` reports one leg of a gesture. Operation is the wire gesture code minus one. Start and rest use raw servo ticks. Reasons 1, 2 and 9 mean reached, partial and early reversal respectively. Other motion outcomes terminate the take. One gesture can have multiple legs.
+- `RS2 STEP <operation> <start> <rest> <reason> <peak-load>` reports one leg of a gesture. Operation is the wire gesture code minus one. Start and rest use raw servo ticks. Reasons 1, 2 and 9 mean reached, partial and early reversal respectively. Reason 3 counts as partial only after a verified stationary low-effort release. In that case later cues on the affected axis report `RS2 SKIP <gesture> AXIS_REST`. Unverified releases and other faults end the take. One gesture can have multiple legs.
 - `RS2 SKIP 2 LOWER_LIMIT` reports a downward cue with fewer than two ticks left at a valid pitch floor. It has no STEP. Unhealthy, moving or out-of-range axes are never treated as a successful skip.
 - `RS2 DONE <frames> <issued> <partial> [<skips>]` counts actual gesture starts and partial legs separately. The last field appears only when nonzero. Compare issued plus skips with the planned count, and also count the individual skip reports. The frame count is a software receipt. Check the actual movement, brightness and audio alignment in the recording.
 - `RS2 ERROR <reason>` may include counters. POSE, RANGE, MOTION, FEEDBACK and POWER require inspection before retrying. Try a new load without motion only when the hardware is safe and idle. AMP, AUDIO and SHORT_AUDIO indicate playback problems. DATA, UPLOAD, EXPIRED, MEMORY, LATE, TIMEOUT, HEARTBEAT and INCOMPLETE mean no complete take was confirmed. BUSY, PROBE and STATE indicate a failed query or an unexpected command.

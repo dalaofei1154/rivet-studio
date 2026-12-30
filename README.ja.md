@@ -4,11 +4,11 @@
 
 **自分のキャラクターを、おしゃべりするロボットに。** 顔の絵を 1 枚用意して、声を選び、まばたきやセリフの間に合わせて手を伸ばしてみてください。パソコンの Chrome で、実機やアカウントがなくても試せます。
 
-[ブラウザで試す](https://dalaofei1154.github.io/rivet-studio/) · [オフライン版を入手](https://github.com/dalaofei1154/rivet-studio/releases/tag/v0.4.0-rc.3) · [感想を送る](https://github.com/dalaofei1154/rivet-studio/issues/new?template=first-take.md)
+[ブラウザで試す](https://dalaofei1154.github.io/rivet-studio/) · [オフライン版を入手](https://github.com/dalaofei1154/rivet-studio/releases/tag/v0.4.0-rc.4) · [感想を送る](https://github.com/dalaofei1154/rivet-studio/issues/new?template=first-take.md)
 
 **[▶ 90秒でわかる作り方](https://dalaofei1154.github.io/rivet-studio/watch/ja.html)** · 日本語音声・英語字幕 · [中国語字幕](https://dalaofei1154.github.io/rivet-studio/watch/zh.html)
 
-実機映像は開発版ファームウェア D4.1 で撮影しました。公開版 v0.4.0-rc.3 では動きが小さくなります。
+[実機映像の動きを試す](docs/hardware.md#choosing-the-motion)には、実験版の [RS2 D4.1](firmware/README.md) を別途導入し、転送時に「頭を動かす」→「演技 · 角度を指定」を選びます。ブラウザーだけでは本体は更新されません。
 
 [Codex・Claude Code で始める](docs/agent.ja.md)
 
@@ -16,7 +16,7 @@
 
 ## 自分のキャラで「髪にさわらないで」
 
-オフラインで使うには **Rivet-Studio-0.4.0-rc.3.zip** を展開して **Studio.html** を開くか、[ソースからビルド](docs/download.md)してください。
+オフラインで使うには **Rivet-Studio-0.4.0-rc.4.zip** を展開して **Studio.html** を開くか、[ソースからビルド](docs/download.md)してください。
 
 1. 「日本語」を選び、「髪にさわらないで」をクリック。「セットしたばっかり」の後の **1.6 秒** で、頭の上を二度なでるふりをします。「もう一回だけ」までお楽しみに。
 2. ホームの「自分の画像を使う」または「編集する → 画像を追加」で、正面を向き、目を開けて口を閉じた絵を選びます。PNG、JPEG、WebP で 6 MiB までです。
@@ -51,7 +51,7 @@
 
 ## 実機で再生する
 
-**M5Stack StackChan K151 に実験対応。** 改造した 1 台で RS2 プレーヤーの D2 版を使い、4 回続けて最後まで再生できました。下を向く動作は 3 回省略され、首振りは 1 回、予定の振り幅に届きませんでした。出荷時の機体への導入と復元、画面タッチによる停止は実機で未検証です。[検証範囲](docs/verification.md)
+**M5Stack StackChan K151 に実験対応。** カスタム機 1 台で D4.1 を使って 2 シーンを撮影しました。出荷時の機体への導入と復元、実機のタッチ停止は未検証です。[検証範囲](docs/verification.md)
 
 ケーブルをつながずに「接続 → この行 → 事前確認」でデータを確認できます。実機での再生には、対応する RS2 ファームウェアを別途ビルドして書き込む必要があります。先に[実機ガイド](docs/hardware.md)をお読みください。ページからの書き込みは行いません。デスクトップ版にファームウェアのバイナリは含まれません。
 

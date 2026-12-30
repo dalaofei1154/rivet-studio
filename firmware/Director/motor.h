@@ -21,6 +21,12 @@ struct Head {
     int lower(int id){return std::max(20,home[id]-(id==1?409:0));}
     int upper(int id){return std::min(1003,home[id]+(id==1?409:268));}
     bool inside(int id,int v){return v>=lower(id)&&v<=upper(id);}
+    // The pitch origin is factory zero + 10 ticks. The relaxed servo may
+    // settle just below this software floor. Readings are not target positions.
+    bool observed(int id,int p){
+        return inside(id,p)||(id==2&&p>=20&&p<lower(2)&&p>=home[2]-2);
+    }
+    bool pitchAtStart(int p){return observed(2,p)&&p<=home[2]+18;}
     static bool readable(int id,int v){return (id==1||id==2)&&v>=20&&v<=1003;}
     struct Sample {
         unsigned seq=0,time=0,ms=0;
@@ -137,7 +143,9 @@ struct Head {
                 if(!idle(i)){
                     passed[i]=0;
                     if(!r.first)r.first=r.reason==1?r.comm:100+r.reason;
-                    if(r.reason!=1 || r.comm!=1)fatal=true;
+                    // A transient speed reading resets the idle streak. Never power
+                    // a moving shaft. Require two fresh still samples within the same window.
+                    if(r.reason!=9 && (r.reason!=1 || r.comm!=1))fatal=true;
                 }else{
                     if(r.ms<0)r.ms=millis()-on;
                     if(passed[i]&&abs(pos[i]-last[i])>2){r.reason=9;fatal=true;}
@@ -168,30 +176,57 @@ struct Head {
         if(!ack(bus.writeWord(id,16,next)))return false;
         return idle(id)&&limit[id]==next;
     }
+    // Extended paths are possible only through the reviewed ACT command.
+    bool acting=false;
+    int excursion=0;
+    static int ticks(int degrees){return degrees*16/5;}
+    bool validLeg(int id,int p,int v){
+        if(!inside(id,v)||!readable(id,p))return false;
+        if(!acting)return abs(p-v)<=48 && abs(v-home[id])<=52;
+        if(!observed(id,p)||(p<lower(id)&&v<=p))return false;
+        int origin=id==1?home[1]:centre[2];
+        if(abs(v-origin)>excursion||abs(p-origin)>excursion+8)return false;
+        if(id==1 && std::max(v,p)>1000)return false;
+        return abs(v-p)<=(gesture==5?2:1)*excursion+8;
+    }
     bool target(){
         const int v=path[leg],p=pos[axis];
-        if(!inside(axis,v)||!readable(axis,p)||abs(p-v)>48||abs(v-home[axis])>52)return false;
+        if(!validLeg(axis,p,v))return false;
         mark();from=lastPos=p;stable=progress=0;
         sent=checked=changed=millis();
         maxMs=uint32_t(abs(v-p)*1300/speed)+650;
         return ack(bus.WritePos(axis,v,0,speed));
     }
+    // HOME is internal only, never accepted as a movie opcode.
+    static constexpr int HomeOp=6, HomeBand=8, HomeReach=48;
+    bool quietRelease(const Sample& v){
+        return armed && powered && !fault && !axis && !tracking && !settling &&
+            !actualTorque && !moving && !diag[v.id].velocity &&
+            std::max(v.peak,load)<std::min(450,v.limit*8/10) &&
+            observed(v.id,v.rest) && abs(v.rest-v.end)<=2 &&
+            (v.reason!=3 || abs(v.rest-v.begin)<2);
+    }
     enum class Start { Refused, Issued, AtPitchFloor };
-    Start start(int op,int degrees,int pace,int percent){
+    Start start(int op,int degrees,int pace,int percent,bool perform=false){
+        int cap=(op==2||op==3)?(perform?128:12):op==5?(perform?30:7):op==4&&perform?20:5;
         if(!armed||!powered||!uart||fault||axis||tracking||settling||
-           op<0||op>5||degrees<1||degrees>5||pace!=0||
+           op<0||op>HomeOp||degrees<1||
+           degrees>cap||pace!=0||(perform&&(op<2||op>5))||
            percent<20||percent>55)return Start::Refused;
         const int id=(op==0||op==1||op==4)?2:1;
         if(!idle(id)){cut(2);return Start::Refused;}
         int p=pos[id];
-        if(id==1 && abs(p-home[1])>YawRest)return Start::Refused;
+        if(op==HomeOp){
+            if(!inside(1,p)||abs(p-home[1])<=HomeBand||abs(p-home[1])>HomeReach||
+               abs(p-centre[1])>2||load>=std::min(450,limit[1]*8/10))return Start::Refused;
+        }else if(id==1 && abs(p-home[1])>YawRest)return Start::Refused;
         // Only wire command 2 (internal operation 1) can run out of downward
         // travel at a valid resting position. Confirm both axes and re-read pitch.
         // Never arm torque, write a target, synthesize a STEP or compensate.
-        if(op==1 && inside(2,p) && p-lower(2)<2){
+        if(op==1 && pitchAtStart(p) && p-lower(2)<2){
             auto unloaded=[&](int i){return diag[i].peak<std::min(650,limit[i]*9/10);};
             if(!unloaded(2)||!idle(1)||!inside(1,pos[1])||abs(pos[1]-home[1])>48||
-               !unloaded(1)||!idle(2)||!unloaded(2)||!inside(2,pos[2])||
+               !unloaded(1)||!idle(2)||!unloaded(2)||!pitchAtStart(pos[2])||
                pos[2]-lower(2)>=2||abs(pos[2]-p)>1){
                 cut(4);return Start::Refused;
             }
@@ -199,7 +234,15 @@ struct Head {
         }
         // An installed axis resting outside its nominal arc may still move
         // toward that arc. Never jump directly to the limit on a small input.
-        const int step=(degrees*16+2)/5;
+        acting=perform;
+        const int step=acting?ticks(degrees):(degrees*16+2)/5;
+        excursion=step;
+        if(acting){
+            if(!observed(id,p)||abs(p-centre[id])>HomeBand||
+               (id==1&&centre[1]!=home[1])||load>=std::min(450,limit[id]*8/10))return Start::Refused;
+            if(id==1&&(!idle(2)||!pitchAtStart(pos[2])||
+                !idle(1)||abs(pos[1]-p)>2))return Start::Refused;
+        }
         gesture=op;leg=0;total=1;speed=160;
         asked[0]=p+((op==0||op==2)?step:-step);
         if(op==4){
@@ -217,7 +260,14 @@ struct Head {
         }
         // Small single-direction gestures end at their starting reference.
         if(op<4){asked[1]=centre[id];total=2;}
-        if(id==1){
+        if(acting){
+            if(op==2||op==3)asked[0]=home[1]+(op==2?step:-step);
+            for(int i=0;i<total;i++){
+                if(!inside(id,asked[i])||asked[i]>1000)return Start::Refused;
+            }
+        }else if(op==HomeOp){
+            asked[0]=home[1];
+        }else if(id==1){
             // Only shorten an intended move. Never send a separate recenter
             // command or use a clamped value instead of the physical reading.
             asked[0]=std::max(p-step,std::min(p+step,asked[0]));
@@ -236,7 +286,7 @@ struct Head {
 
         if((!inside(id,p)&&(abs(path[0]-p)>abs(asked[0]-p)||
            (p<lower(id)?asked[0]<=p:asked[0]>=p)))||
-            abs(path[0]-p)<2||abs(path[0]-p)>48||abs(path[0]-home[id])>52){
+            abs(path[0]-p)<2||!validLeg(id,p,path[0])){
             mark();finish(7);axis=0;return Start::Refused;
         }
         if(!setLimit(id,percent)){
@@ -261,14 +311,15 @@ struct Head {
         checked=now;
         if(settling){
             if(now-done<120)return;
-            if(!read(axis)||actualTorque){cut(6);return;}
+            if(!read(axis)||actualTorque||!readable(axis,pos[axis])||
+               abs(pos[axis]-trial.end)>10){cut(6);return;}
             finish(0);axis=0;return;
         }
         if(!read(axis)||!actualTorque){cut(4);return;}
         const int p=pos[axis],g=path[leg],distance=abs(p-g);
         trial.end=p;trial.n++;trial.peak=std::max(load,trial.peak);
         trial.volts=diag[axis].volts;trial.temp=diag[axis].temp;
-        if(p<std::min(from,g)-10||p>std::max(from,g)+10){cut(4);return;}
+        if((acting&&!observed(axis,p))||p<std::min(from,g)-10||p>std::max(from,g)+10){cut(4);return;}
         if(abs(p-lastPos)>=2){
             changed=now;lastPos=p;progress=std::max(progress,abs(p-from));
             if(trial.first<0)trial.first=now-sent;
@@ -284,7 +335,16 @@ struct Head {
         }else stable=0;
         // Permit an early REVERSAL only after genuine travel across the desired
         // side, no recent movement and low effort. Never label this reached.
-        if(gesture==5 && leg+1<total && distance>4 && distance<=12 &&
+        // If a long outward leg stops slightly short at low effort, return
+        // from the measured position. Never drive farther into the stall.
+        if(acting && gesture!=5 && leg==0 && total==2 && distance>4 && distance<=12 &&
+           progress>=excursion/2 && (p-from)*(g-from)>0 && !moving && !diag[axis].velocity &&
+           now-changed>=150 && now-sent<maxMs && load<std::min(450,trial.limit*8/10)){
+            trial.ms=now-sent;finish(9);leg++;
+            if(!target())cut(4);
+            return;
+        }
+        if(gesture==5 && leg+1<total && distance>4 && distance<=std::min(16,std::max(12,abs(g-centre[1])*3/4)) &&
            now-changed>=120 && now-sent<maxMs && !diag[axis].velocity &&
            load<std::min(450,trial.limit*8/10) &&
            (p-centre[1])*(g>centre[1]?1:-1)>=std::max(2,abs(g-centre[1])/3) &&

@@ -1,5 +1,12 @@
 # Release notes
 
+## 0.4.0-rc.4 · RS2 D4.1
+
+- Add optional yaw centering on Start and independent shake, nod and turn amplitudes for the current performance. Check the time needed for both the move and the return.
+- Handle stationary low-effort segments separately from severe faults. Report incomplete movement even when the take finishes.
+- Use the same two-tick pitch reading tolerance before playback and when executing gestures. Keep pitch targets within the calibrated range.
+- Rebuild the RS2 application for these changes. D2 users can continue with legacy cues. The browser does not install firmware.
+
 ## 0.4.0-rc.3
 
 - Choose **Use your image** on the home screen to cast a drawing in the current scene. The original editor route still works.

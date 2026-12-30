@@ -98,7 +98,7 @@
   </div>
  </aside>
 </main>
-<footer><span>Rivet Studio　0.4.0-rc.3</span><span>空格 试演或暂停　　← → 换句　　Esc 停止</span><button id="help">使用说明</button></footer>
+<footer><span>Rivet Studio　0.4.0-rc.4</span><span>空格 试演或暂停　　← → 换句　　Esc 停止</span><button id="help">使用说明</button></footer>
 <dialog id="paste"><div class="row"><h2>粘贴剧本</h2><button data-close data-i="x" title="关闭"></button></div><p>一句一行。「我：」开头的行由你说，其他行由角色表演。只排动作，不生成声音。</p><textarea rows="6" id="batch" placeholder="我：准备好了吗？&#10;角色：等一下……&#10;角色：我想到了！"></textarea><button id="useScript" class="dark">添加到剧本末尾</button></dialog>
 <dialog id="library"><div class="row"><h2>开始创作</h2><button data-close data-i="x" title="关闭"></button></div><p>新建空白剧本前请保存当前作品。</p><label id="reuseLabel" hidden><input type="checkbox" id="keepActor" checked> 换剧本时沿用我的角色和校正结果</label><div id="presets"></div></dialog>
 <dialog id="utility"><div class="row"><h2>作品与使用说明</h2><button data-close data-i="x" title="关闭"></button></div>
@@ -109,7 +109,19 @@
  <p>适用 M5Stack K151 和配套 RS2 试验固件。原厂 Dance 和旧版 FILM1 不兼容。请用桌面 Chrome 或 Edge、USB 数据线。这里不会刷机。没连接也可以点「离线预检」。</p>
  <div class="row"><button id="connect" class="dark">选择 USB 设备</button><button id="disconnect">断开</button></div><hr>
  <div class="row"><select id="scope" aria-label="发送范围"><option value="line">当前一句</option><option value="all">整部作品</option></select>
- <label><input type="checkbox" id="motor"> 包含小幅头部动作</label></div>
+ <label><input type="checkbox" id="motor"> 包含头部动作</label></div>
+ <div id="yawBox" hidden><select id="yawMode" aria-label="左右动作">
+ <option value="HOME">先回正 · 小幅 5°</option>
+ <option value="WIDE">先回正 · 摇头 7° / 侧转 12°</option>
+ <option value="ACT">表演 · 自定幅度</option>
+ <option value="LOCAL">从当前位置起演 · 5°</option>
+ </select>
+ <div id="angles" hidden>
+ <label>摇头 ±<input type="number" id="shakeDeg" min="5" max="30" step="1" value="22" style="width:5em">°</label>
+ <label>点头 <input type="number" id="nodDeg" min="5" max="20" step="1" value="14" style="width:5em">°</label>
+ <label>侧转 <input type="number" id="turnDeg" min="5" max="128" step="1" value="30" style="width:5em">°</label>
+ <small>角度仅用于本场预装，不随工程保存。需 D4.1 固件。请留出回正和回程空间。</small>
+ </div></div>
  <p>默认仅屏幕、声音和灯光。机身放稳，正对前方，留出线缆和转动空间。只在明确开始后演出。轻触机身屏幕或按 Esc 停止。请保持页面在前台。</p>
  <div id="connection" role="status">未连接</div><progress id="transfer" max="1" value="0"></progress>
  <div class="row"><button id="preflight" title="不连接 USB，先核对这段戏" class="lite">离线预检</button><button id="preload" class="lite">预装</button><button id="go" class="dark">开始演出</button><button id="abort" class="danger">停止</button></div>

@@ -12,7 +12,7 @@ from transaction import Archive, need, read_build, run, sha
 
 # Two isolated builds from different source roots reproduced this application.
 # This check is for new installs only. An older backup carries its own original app.
-INSTALL_SHA256 = "516eb9701bb350e275cc4f61d948fa7aaf8ff5a73b8c5bbc98ad354888fad82a"
+INSTALL_SHA256 = "5859bdba3b3f4d6bbdfb42583f4baff4d637b9cf2d9f96c7313eb88f5a226986"
 
 
 def parse(args=None):

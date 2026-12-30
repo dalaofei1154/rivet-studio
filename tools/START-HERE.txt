@@ -1,4 +1,4 @@
-RIVET STUDIO   /   0.4.0-rc.3
+RIVET STUDIO   /   0.4.0-rc.4
 
 ENGLISH
 Extract the whole ZIP. Open Studio.html in desktop Google Chrome.

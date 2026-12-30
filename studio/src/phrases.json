@@ -427,9 +427,17 @@
   "Whole scene",
   "全体"
  ],
- "包含小幅头部动作": [
-  "Small head movements",
-  "頭を小さく動かす"
+ "表演 · 自定幅度": ["Performance · custom angles","演技 · 角度を指定"],
+ "角度仅用于本场预装，不随工程保存。需 D4.1 固件。请留出回正和回程空间。": ["Angles apply to the loaded take and are not saved in projects. Use D4.1 firmware. Allow room for centering and return.","角度は転送時に指定し、作品には保存されません。D4.1 ファームウェアを使用し、正面合わせと復帰の経路を空けてください。"],
+ "摇头 ±": ["Shake ±","首振り ±"],
+ "侧转": ["Turn","横向き"],
+ "左右动作": ["Horizontal movement","左右の動作"],
+ "先回正 · 小幅 5°": ["Center first · small 5°","正面に戻す · 小さく 5°"],
+ "先回正 · 摇头 7° / 侧转 12°": ["Center first · shake 7° / turn 12°","正面に戻す · 首振り 7° / 横向き 12°"],
+ "从当前位置起演 · 5°": ["Start here · 5°","現在位置から開始 · 5°"],
+ "包含头部动作": [
+  "Head movements",
+  "頭を動かす"
  ],
  "默认仅屏幕、声音和灯光。机身放稳，正对前方，留出线缆和转动空间。只在明确开始后演出。轻触机身屏幕或按 Esc 停止。请保持页面在前台。": [
   "Screen, audio and lights by default. Place upright and facing forward with cable clearance. Keep this page in front. Start explicitly. Tap the device screen or press Esc to stop.",
