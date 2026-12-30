@@ -6,6 +6,12 @@
 
 [在线试演](https://dalaofei1154.github.io/rivet-studio/) · [下载离线版](https://github.com/dalaofei1154/rivet-studio/releases/tag/v0.4.0-rc.3) · [说说你的体验](https://github.com/dalaofei1154/rivet-studio/issues/new?template=first-take.md)
 
+**[▶ 90 秒看完从一张图到一场戏](https://dalaofei1154.github.io/rivet-studio/watch/zh.html)** · 日语配音 · 中文字幕 · [英文字幕](https://dalaofei1154.github.io/rivet-studio/watch/en.html)
+
+实拍使用开发版固件 D4.1。公开版 v0.4.0-rc.3 的头部动作幅度较小。
+
+[用 Codex 或 Claude Code 上手](docs/agent.zh-CN.md)
+
 ![蜜柑出演《发型要紧》，电脑预演。](docs/media/hair-zh.gif)
 
 ## 让你的角色演《发型要紧》

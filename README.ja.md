@@ -6,6 +6,12 @@
 
 [ブラウザで試す](https://dalaofei1154.github.io/rivet-studio/) · [オフライン版を入手](https://github.com/dalaofei1154/rivet-studio/releases/tag/v0.4.0-rc.3) · [感想を送る](https://github.com/dalaofei1154/rivet-studio/issues/new?template=first-take.md)
 
+**[▶ 90秒でわかる作り方](https://dalaofei1154.github.io/rivet-studio/watch/ja.html)** · 日本語音声・英語字幕 · [中国語字幕](https://dalaofei1154.github.io/rivet-studio/watch/zh.html)
+
+実機映像は開発版ファームウェア D4.1 で撮影しました。公開版 v0.4.0-rc.3 では動きが小さくなります。
+
+[Codex・Claude Code で始める](docs/agent.ja.md)
+
 ![「髪にさわらないで」を演じるミカン。パソコンでのプレビュー。](docs/media/hair-ja.gif)
 
 ## 自分のキャラで「髪にさわらないで」

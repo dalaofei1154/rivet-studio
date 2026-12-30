@@ -6,6 +6,12 @@
 
 [Try it in your browser](https://dalaofei1154.github.io/rivet-studio/) · [Download the offline edition](https://github.com/dalaofei1154/rivet-studio/releases/tag/v0.4.0-rc.3) · [Tell us how it went](https://github.com/dalaofei1154/rivet-studio/issues/new?template=first-take.md)
 
+**[▶ Watch the 90-second tutorial](https://dalaofei1154.github.io/rivet-studio/watch/en.html)** · Japanese narration · English subtitles · [Chinese subtitles](https://dalaofei1154.github.io/rivet-studio/watch/zh.html)
+
+The robot shots use experimental D4.1 firmware. The public v0.4.0-rc.3 player makes smaller movements.
+
+[Using Codex or Claude Code? Start here](docs/agent.md)
+
 ![Mikan in the desktop preview of Hands Off the Hair](docs/media/hair-en.gif)
 
 ## Cast your first scene
